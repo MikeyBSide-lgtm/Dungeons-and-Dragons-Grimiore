@@ -544,30 +544,30 @@ const BACKGROUNDS_DATA = [
 
 const FEATS_DATA = [
   { name: "Alert", source: "PHB", prereq: null, desc: "+5 initiative. Can't be surprised while conscious. Creatures don't get advantage on you for being unseen." },
-  { name: "Athlete", source: "PHB", prereq: null, desc: "+1 STR or DEX. Stand from prone with 5 ft. Climb at full speed. Running jumps only need 5 ft of running start." },
-  { name: "Actor", source: "PHB", prereq: null, desc: "+1 CHA. Adv. on Deception/Performance for disguise. Mimic speech or sounds." },
+  { name: "Athlete", source: "PHB", prereq: null, abilityChoice: ["STR","DEX"], desc: "+1 STR or DEX. Stand from prone with 5 ft. Climb at full speed. Running jumps only need 5 ft of running start." },
+  { name: "Actor", source: "PHB", prereq: null, abilityChoice: ["CHA"], desc: "+1 CHA. Adv. on Deception/Performance for disguise. Mimic speech or sounds." },
   { name: "Charger", source: "PHB", prereq: null, desc: "After Dash, bonus action melee attack (+5 dmg) or shove (10 ft push)." },
-  { name: "Chef", source: "TCE", prereq: null, desc: "+1 CON or WIS. Cook's utensils proficiency. Short rest food heals +1d8. Treats grant temp HP." },
+  { name: "Chef", source: "TCE", prereq: null, abilityChoice: ["CON","WIS"], desc: "+1 CON or WIS. Cook's utensils proficiency. Short rest food heals +1d8. Treats grant temp HP." },
   { name: "Crossbow Expert", source: "PHB", prereq: null, desc: "Ignore loading on crossbows. No disadvantage in melee. Bonus action hand crossbow shot after melee attack." },
-  { name: "Crusher", source: "TCE", prereq: null, desc: "+1 STR or CON. Push target 5 ft on bludgeoning hit (1/turn). Crit grants advantage on attacks vs target." },
+  { name: "Crusher", source: "TCE", prereq: null, abilityChoice: ["STR","CON"], desc: "+1 STR or CON. Push target 5 ft on bludgeoning hit (1/turn). Crit grants advantage on attacks vs target." },
   { name: "Defensive Duelist", source: "PHB", prereq: "DEX 13+", desc: "With finesse weapon, use reaction to add prof bonus to AC against one attack." },
   { name: "Dual Wielder", source: "PHB", prereq: null, desc: "+1 AC dual wielding. Two-weapon fight with non-light weapons. Draw/stow both at once." },
   { name: "Dungeon Delver", source: "PHB", prereq: null, desc: "Adv. on Perception/Investigation for secret doors. Adv. saves vs traps, resistance to trap damage." },
-  { name: "Durable", source: "PHB", prereq: null, desc: "+1 CON. Hit Die healing minimum equals 2× CON modifier." },
+  { name: "Durable", source: "PHB", prereq: null, abilityChoice: ["CON"], desc: "+1 CON. Hit Die healing minimum equals 2× CON modifier." },
   { name: "Eldritch Adept", source: "TCE", prereq: "Spellcaster", desc: "Learn one warlock Eldritch Invocation. Can swap at level up." },
   { name: "Elemental Adept", source: "PHB", prereq: "Spellcaster", desc: "Pick damage type. Spells ignore resistance. Treat 1s as 2s on damage." },
-  { name: "Fey Touched", source: "TCE", prereq: null, desc: "+1 INT/WIS/CHA. Misty Step + one 1st-level divination/enchantment spell. Each free 1/long rest." },
+  { name: "Fey Touched", source: "TCE", prereq: null, abilityChoice: ["INT","WIS","CHA"], desc: "+1 INT/WIS/CHA. Misty Step + one 1st-level divination/enchantment spell. Each free 1/long rest." },
   { name: "Fighting Initiate", source: "TCE", prereq: "Weapon proficiency", desc: "Learn one Fighting Style." },
   { name: "Grappler", source: "PHB", prereq: "STR 13+", desc: "Adv. on attacks vs grappled creatures. Restrain grappled with extra check." },
   { name: "Great Weapon Master", source: "PHB", prereq: null, desc: "Bonus action attack after melee crit/kill. -5 attack for +10 damage with heavy weapons." },
-  { name: "Gunner", source: "TCE", prereq: null, desc: "+1 DEX. Firearm prof. Ignore loading. No disadvantage in melee." },
+  { name: "Gunner", source: "TCE", prereq: null, abilityChoice: ["DEX"], desc: "+1 DEX. Firearm prof. Ignore loading. No disadvantage in melee." },
   { name: "Healer", source: "PHB", prereq: null, desc: "Stabilize restores 1 HP. Heal 1d6+4+HD with healer's kit, 1/short rest per target." },
-  { name: "Heavily Armored", source: "PHB", prereq: "Medium armor prof", desc: "+1 STR. Heavy armor proficiency." },
-  { name: "Heavy Armor Master", source: "PHB", prereq: "Heavy armor prof", desc: "+1 STR. Nonmagical bludg/pierc/slash damage reduced by 3." },
+  { name: "Heavily Armored", source: "PHB", prereq: "Medium armor prof", abilityChoice: ["STR"], desc: "+1 STR. Heavy armor proficiency." },
+  { name: "Heavy Armor Master", source: "PHB", prereq: "Heavy armor prof", abilityChoice: ["STR"], desc: "+1 STR. Nonmagical bludg/pierc/slash damage reduced by 3." },
   { name: "Inspiring Leader", source: "PHB", prereq: "CHA 13+", desc: "10 min speech: up to 6 creatures get temp HP = level + CHA mod." },
-  { name: "Keen Mind", source: "PHB", prereq: null, desc: "+1 INT. Always know north and time. Recall anything from past month." },
-  { name: "Lightly Armored", source: "PHB", prereq: null, desc: "+1 STR or DEX. Light armor proficiency." },
-  { name: "Linguist", source: "PHB", prereq: null, desc: "+1 INT. Learn 3 languages. Create ciphers (DC 15+INT)." },
+  { name: "Keen Mind", source: "PHB", prereq: null, abilityChoice: ["INT"], desc: "+1 INT. Always know north and time. Recall anything from past month." },
+  { name: "Lightly Armored", source: "PHB", prereq: null, abilityChoice: ["STR","DEX"], desc: "+1 STR or DEX. Light armor proficiency." },
+  { name: "Linguist", source: "PHB", prereq: null, abilityChoice: ["INT"], desc: "+1 INT. Learn 3 languages. Create ciphers (DC 15+INT)." },
   { name: "Lucky", source: "PHB", prereq: null, desc: "3 luck points/long rest. Roll extra d20 on attack/save/check, or impose disadvantage." },
   { name: "Mage Slayer", source: "PHB", prereq: null, desc: "Reaction melee attack on caster within 5 ft. Disadv. caster concentration. Adv. vs spells from 5 ft." },
   { name: "Magic Initiate", source: "PHB", prereq: null, desc: "Pick a class: 2 cantrips and a 1st-level spell. 1st-level spell once/long rest free." },
@@ -575,31 +575,31 @@ const FEATS_DATA = [
   { name: "Medium Armor Master", source: "PHB", prereq: "Medium armor prof", desc: "No Stealth disadvantage. +3 DEX bonus to AC instead of +2." },
   { name: "Metamagic Adept", source: "TCE", prereq: "Spellcaster", desc: "Learn 2 Metamagic options. Gain 2 sorcery points (long rest)." },
   { name: "Mobile", source: "PHB", prereq: null, desc: "+10 ft speed. Dash through difficult terrain. After melee, no OA from that target." },
-  { name: "Moderately Armored", source: "PHB", prereq: "Light armor prof", desc: "+1 STR or DEX. Medium armor + shields proficiency." },
+  { name: "Moderately Armored", source: "PHB", prereq: "Light armor prof", abilityChoice: ["STR","DEX"], desc: "+1 STR or DEX. Medium armor + shields proficiency." },
   { name: "Mounted Combatant", source: "PHB", prereq: null, desc: "Adv. attacks vs smaller unmounted. Redirect attack to self. Mount avoids DEX-save dmg." },
-  { name: "Observant", source: "PHB", prereq: null, desc: "+1 INT or WIS. Read lips. +5 passive Perception and Investigation." },
-  { name: "Piercer", source: "TCE", prereq: null, desc: "+1 STR or DEX. Reroll one piercing damage die per turn. Crit rolls extra piercing die." },
+  { name: "Observant", source: "PHB", prereq: null, abilityChoice: ["INT","WIS"], desc: "+1 INT or WIS. Read lips. +5 passive Perception and Investigation." },
+  { name: "Piercer", source: "TCE", prereq: null, abilityChoice: ["STR","DEX"], desc: "+1 STR or DEX. Reroll one piercing damage die per turn. Crit rolls extra piercing die." },
   { name: "Poisoner", source: "TCE", prereq: null, desc: "Ignore poison resistance. Coat weapons (1d4 + poisoned, DC 14). Poisoner's kit prof." },
   { name: "Polearm Master", source: "PHB", prereq: null, desc: "Bonus action butt-end attack (1d4). OA when enemy enters reach." },
-  { name: "Resilient", source: "PHB", prereq: null, desc: "+1 to chosen ability. Saving throw proficiency in that ability." },
+  { name: "Resilient", source: "PHB", prereq: null, abilityChoice: ["STR","DEX","CON","INT","WIS","CHA"], desc: "+1 to chosen ability. Saving throw proficiency in that ability." },
   { name: "Ritual Caster", source: "PHB", prereq: "INT/WIS 13+", desc: "Pick a class. Ritual book with 2 rituals. Add more as you find them." },
   { name: "Savage Attacker", source: "PHB", prereq: null, desc: "Once/turn, reroll melee damage and use higher." },
   { name: "Sentinel", source: "PHB", prereq: null, desc: "OA reduces target speed to 0. Disengage doesn't avoid OA. Reaction attack when ally hit nearby." },
-  { name: "Shadow Touched", source: "TCE", prereq: null, desc: "+1 INT/WIS/CHA. Invisibility + one 1st-level illusion/necromancy. Each free 1/long rest." },
+  { name: "Shadow Touched", source: "TCE", prereq: null, abilityChoice: ["INT","WIS","CHA"], desc: "+1 INT/WIS/CHA. Invisibility + one 1st-level illusion/necromancy. Each free 1/long rest." },
   { name: "Sharpshooter", source: "PHB", prereq: null, desc: "Ignore long range disadv. and half/three-quarters cover. -5 attack for +10 dmg on ranged." },
   { name: "Shield Master", source: "PHB", prereq: null, desc: "Bonus action shield shove. +2 AC vs DEX-save AoE. Reaction to take no damage on save." },
-  { name: "Skill Expert", source: "TCE", prereq: null, desc: "+1 to one ability. New skill proficiency. Expertise in one skill." },
+  { name: "Skill Expert", source: "TCE", prereq: null, abilityChoice: ["STR","DEX","CON","INT","WIS","CHA"], desc: "+1 to one ability. New skill proficiency. Expertise in one skill." },
   { name: "Skilled", source: "PHB", prereq: null, desc: "Gain proficiency in 3 skills or tools (any combination)." },
   { name: "Skulker", source: "PHB", prereq: "DEX 13+", desc: "Hide when lightly obscured. Ranged miss doesn't reveal you. Dim light no Perception disadv." },
-  { name: "Slasher", source: "TCE", prereq: null, desc: "+1 STR or DEX. Reduce target speed -10 ft on slashing hit. Crit grants disadv. on attacker." },
+  { name: "Slasher", source: "TCE", prereq: null, abilityChoice: ["STR","DEX"], desc: "+1 STR or DEX. Reduce target speed -10 ft on slashing hit. Crit grants disadv. on attacker." },
   { name: "Spell Sniper", source: "PHB", prereq: "Spellcaster", desc: "Double range of attack-roll spells. Ignore cover. Learn one attack cantrip." },
-  { name: "Squat Nimbleness", source: "XGE", prereq: "Small or Dwarf", desc: "+1 STR or DEX. +5 ft speed. Acrobatics or Athletics prof. Adv. to escape grapple." },
-  { name: "Tavern Brawler", source: "PHB", prereq: null, desc: "+1 STR or CON. Improvised weapon prof. Unarmed d4. Bonus action grapple after unarmed hit." },
-  { name: "Telekinetic", source: "TCE", prereq: null, desc: "+1 INT/WIS/CHA. Mage Hand (invisible) cantrip. Bonus action shove 5 ft (STR save) at 30 ft." },
-  { name: "Telepathic", source: "TCE", prereq: null, desc: "+1 INT/WIS/CHA. Telepathic speech 60 ft. Detect Thoughts free 1/long rest." },
+  { name: "Squat Nimbleness", source: "XGE", prereq: "Small or Dwarf", abilityChoice: ["STR","DEX"], desc: "+1 STR or DEX. +5 ft speed. Acrobatics or Athletics prof. Adv. to escape grapple." },
+  { name: "Tavern Brawler", source: "PHB", prereq: null, abilityChoice: ["STR","CON"], desc: "+1 STR or CON. Improvised weapon prof. Unarmed d4. Bonus action grapple after unarmed hit." },
+  { name: "Telekinetic", source: "TCE", prereq: null, abilityChoice: ["INT","WIS","CHA"], desc: "+1 INT/WIS/CHA. Mage Hand (invisible) cantrip. Bonus action shove 5 ft (STR save) at 30 ft." },
+  { name: "Telepathic", source: "TCE", prereq: null, abilityChoice: ["INT","WIS","CHA"], desc: "+1 INT/WIS/CHA. Telepathic speech 60 ft. Detect Thoughts free 1/long rest." },
   { name: "Tough", source: "PHB", prereq: null, desc: "+2 HP per level (retroactive)." },
   { name: "War Caster", source: "PHB", prereq: "Spellcaster", desc: "Adv. on concentration saves. Cast somatic with hands full. OA can be a spell." },
-  { name: "Weapon Master", source: "PHB", prereq: null, desc: "+1 STR or DEX. Proficiency with four weapons." },
+  { name: "Weapon Master", source: "PHB", prereq: null, abilityChoice: ["STR","DEX"], desc: "+1 STR or DEX. Proficiency with four weapons." },
 ];
 
 const SPELLS_LIST = [
@@ -766,7 +766,7 @@ const defaultChar = (id) => ({
   savingThrows:{ STR:false, DEX:false, CON:false, INT:false, WIS:false, CHA:false },
   skills: Object.fromEntries(SKILLS.map(s => [s.name, { proficient:false, expertise:false }])),
   hp:{ max:10, current:10, temp:0 },
-  ac:10, speed:30,
+  ac:10, speed:30, initiativeBonus:0,
   deathSaves:{ successes:0, failures:0 },
   features:[], equipment:[], feats:[],
   currency:{ cp:0, sp:0, ep:0, gp:0, pp:0 },
@@ -1046,6 +1046,31 @@ function RenameModal({ initial, onSave, onClose }) {
   );
 }
 
+
+function AbilityChooserModal({ featName, options, description, onConfirm, onClose }) {
+  const [chosen, setChosen] = useState(options.length === 1 ? options[0] : null);
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 440 }}>
+        <div className="modal-title">{featName}</div>
+        {description && <div className="modal-text" style={{ fontSize: 13, marginBottom: 12 }}>{description}</div>}
+        <div className="modal-text" style={{ color: "var(--gold)", fontFamily: "var(--font-display)", fontSize: 11, letterSpacing: 2, textTransform: "uppercase", marginTop: 4 }}>Choose an ability to increase by 1</div>
+        <div style={{ display: "grid", gridTemplateColumns: options.length <= 2 ? "1fr 1fr" : "repeat(3, 1fr)", gap: 8, margin: "14px 0 6px" }}>
+          {options.map(ab => (
+            <button key={ab} className={`btn ${chosen === ab ? "primary" : ""}`} onClick={() => setChosen(ab)} style={{ padding: "10px 4px", fontSize: 11 }}>
+              {ABILITY_FULL[ab]}
+            </button>
+          ))}
+        </div>
+        <div className="modal-actions">
+          <button className="btn" onClick={onClose}>Cancel</button>
+          <button className="btn primary" onClick={() => { if (chosen) { onConfirm(chosen); onClose(); } }} style={{ opacity: chosen ? 1 : 0.4 }}>Apply +1</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /* ═══════════════════════════════════════════════════════════
    TAB PANELS
    ═══════════════════════════════════════════════════════════ */
@@ -1250,7 +1275,7 @@ function CombatTab({ c, set }) {
     </div>
     <div className="stat-boxes">
       <div className="stat-box"><div className="stat-box-label">AC</div><NumberInput className="stat-box-input" value={c.ac} onChange={v => set("ac", v)} min={0} defaultValue={10} /></div>
-      <div className="stat-box"><div className="stat-box-label">Initiative</div><div className="stat-box-value">{modStr(c.abilities.DEX)}</div></div>
+      <div className="stat-box"><div className="stat-box-label">Initiative</div><NumberInput className="stat-box-input" value={modCalc(c.abilities.DEX) + (c.initiativeBonus || 0)} onChange={v => set("initiativeBonus", v - modCalc(c.abilities.DEX))} defaultValue={0} /></div>
       <div className="stat-box"><div className="stat-box-label">Speed</div><NumberInput className="stat-box-input" value={c.speed} onChange={v => set("speed", v)} min={0} defaultValue={30} /></div>
     </div>
     <div className="section-title">Death Saves</div>
@@ -1274,8 +1299,41 @@ function CombatTab({ c, set }) {
 }
 
 function FeaturesTab({ c, set }) {
-  const [featureModal, setFeatureModal] = useState(null); // null | 'new' | {feature}
+  const [featureModal, setFeatureModal] = useState(null);
   const [featModal, setFeatModal] = useState(null);
+  const [pendingAsi, setPendingAsi] = useState(null);
+
+  const saveFeat = (newFeat) => {
+    const isNew = featModal === 'new';
+    if (isNew) {
+      const newFeats = [...(c.feats || []), newFeat];
+      const featData = FEATS_DATA.find(f => f.name === newFeat.name);
+      set("feats", newFeats);
+      if (featData?.abilityChoice && !newFeat.appliedAbility) {
+        setPendingAsi({ feat: newFeat, choices: featData.abilityChoice, description: featData.desc });
+      }
+    } else {
+      set("feats", (c.feats || []).map(x => x.id === newFeat.id ? newFeat : x));
+    }
+  };
+
+  const deleteFeat = (id) => {
+    const feat = (c.feats || []).find(x => x.id === id);
+    const updates = { feats: (c.feats || []).filter(x => x.id !== id) };
+    if (feat?.appliedAbility) {
+      updates.abilities = { ...c.abilities, [feat.appliedAbility]: (c.abilities[feat.appliedAbility] || 10) - 1 };
+    }
+    set(updates);
+  };
+
+  const applyAsi = (ability) => {
+    if (!pendingAsi) return;
+    const fid = pendingAsi.feat.id;
+    const updatedFeats = (c.feats || []).map(x => x.id === fid ? { ...x, appliedAbility: ability } : x);
+    const updatedAbilities = { ...c.abilities, [ability]: (c.abilities[ability] || 10) + 1 };
+    set({ feats: updatedFeats, abilities: updatedAbilities });
+  };
+
   return (<>
     <div className="section-title first">Features &amp; Traits</div>
     {c.features.length === 0 && <div className="empty-state">No features added yet</div>}
@@ -1299,7 +1357,7 @@ function FeaturesTab({ c, set }) {
         <div className="feature-header">
           <div style={{flex:1, minWidth:0}}>
             <div className="feature-name">{f.name}</div>
-            {f.source && <div className="feature-source">{f.source}{f.prereq ? ` · Req: ${f.prereq}` : ""}</div>}
+            {(f.source || f.appliedAbility) && <div className="feature-source">{f.source}{f.prereq ? ` · Req: ${f.prereq}` : ""}{f.appliedAbility ? ` · +1 ${f.appliedAbility}` : ""}</div>}
           </div>
           <Icon.Edit size={14} />
         </div>
@@ -1315,9 +1373,15 @@ function FeaturesTab({ c, set }) {
       onClose={() => setFeatureModal(null)} />}
     {featModal && <FeatModal
       initial={featModal === 'new' ? null : featModal}
-      onSave={(f) => set("feats", featModal === 'new' ? [...(c.feats||[]), f] : (c.feats||[]).map(x => x.id === f.id ? f : x))}
-      onDelete={(id) => set("feats", (c.feats||[]).filter(x => x.id !== id))}
+      onSave={saveFeat}
+      onDelete={deleteFeat}
       onClose={() => setFeatModal(null)} />}
+    {pendingAsi && <AbilityChooserModal
+      featName={pendingAsi.feat.name}
+      options={pendingAsi.choices}
+      description={pendingAsi.description}
+      onConfirm={applyAsi}
+      onClose={() => setPendingAsi(null)} />}
   </>);
 }
 
@@ -1439,8 +1503,12 @@ function CharacterSheet({ character, onUpdate, onExit }) {
   const [saved, setSaved] = useState(false);
   const initialMount = useRef(true);
 
-  const set = useCallback((key, value) => {
-    onUpdate({ ...character, [key]: value });
+  const set = useCallback((keyOrObj, value) => {
+    if (typeof keyOrObj === 'string') {
+      onUpdate({ ...character, [keyOrObj]: value });
+    } else {
+      onUpdate({ ...character, ...keyOrObj });
+    }
   }, [character, onUpdate]);
 
   useEffect(() => {
