@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Grimoire — D&D Character Sheet</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Grimoire">
+<meta name="theme-color" content="#0e0b09">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230e0b09'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='serif' font-size='100' fill='%23c9a84c'%3EG%3C/text%3E%3Crect x='30' y='140' width='120' height='2' fill='%233a332c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.9/babel.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; width: 100%; overflow: hidden; }
+body { background: #0e0b09; }
+:root {
+  --bg-deep: #0e0b09; --bg-mid: #141110; --bg-card: #1c1815; --bg-card-light: #221d18;
+  --bg-input: #2a2420; --bg-hover: #332e29;
+  --gold: #c9a84c; --gold-dim: #8b7635; --gold-deep: #6b5825; --gold-bright: #e8c65a; --gold-pale: #d4b665;
+  --cream: #ebdfc9; --cream-dim: #a59a86;
+  --red: #c44040; --red-dim: #8b2e2e; --green: #5fb073; --green-dim: #2d6b3a; --blue: #5a8fc8;
+  --border: #3a332c; --border-light: #4a4239; --border-gold: #5e4f2c;
+  --font-display: 'Cinzel', serif; --font-decorative: 'Cinzel Decorative', serif;
+  --font-body: 'Crimson Pro', serif; --font-tome: 'IM Fell English', serif;
+}
+.app-root { font-family: var(--font-body); background: var(--bg-deep); color: var(--cream); height: 100%; display: flex; flex-direction: column; max-width: 1024px; margin: 0 auto; position: relative; overflow: hidden; -webkit-font-smoothing: antialiased; }
+
+/* Roster (cover page) */
+.roster-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at top, rgba(201,168,76,0.10), transparent 65%), radial-gradient(ellipse at 50% 30%, rgba(139,118,53,0.06), transparent 80%), var(--bg-deep); pointer-events: none; }
+.roster-bg::after { content: ""; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.78 0 0 0 0 0.66 0 0 0 0 0.40 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); mix-blend-mode: overlay; opacity: 0.5; pointer-events: none; }
+.roster-wrap { position: relative; height: 100%; display: flex; flex-direction: column; padding: 32px 24px 24px; padding-top: calc(32px + env(safe-area-inset-top,0px)); padding-bottom: calc(24px + env(safe-area-inset-bottom,0px)); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.tome-cover { text-align: center; margin-bottom: 28px; }
+.tome-cover-frame { display: inline-block; padding: 22px 36px; position: relative; }
+.tome-cover-frame::before, .tome-cover-frame::after { content: ""; position: absolute; width: 36px; height: 36px; border: 1.5px solid var(--gold-dim); pointer-events: none; }
+.tome-cover-frame::before { top: 0; left: 0; border-right: none; border-bottom: none; }
+.tome-cover-frame::after { bottom: 0; right: 0; border-left: none; border-top: none; }
+.roster-title { font-family: var(--font-decorative); font-weight: 900; font-size: 40px; letter-spacing: 6px; text-transform: uppercase; line-height: 1; background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 45%, var(--gold-deep) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 30px rgba(201,168,76,0.35); }
+.roster-subtitle { font-family: var(--font-tome); font-style: italic; font-size: 15px; color: var(--cream-dim); margin-top: 12px; letter-spacing: 1.5px; }
+.roster-flourish { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0 4px; }
+.roster-flourish-line { height: 1px; width: 80px; background: linear-gradient(to right, transparent, var(--gold-dim), var(--gold), var(--gold-dim), transparent); }
+.roster-flourish svg { color: var(--gold); }
+.roster-section-label { font-family: var(--font-display); font-weight: 500; font-size: 10px; letter-spacing: 4px; color: var(--gold-dim); text-transform: uppercase; text-align: center; margin: 8px 0 18px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.roster-section-label::before, .roster-section-label::after { content: ""; height: 1px; width: 40px; background: linear-gradient(to right, transparent, var(--gold-dim), transparent); }
+
+.char-card-list { display: flex; flex-direction: column; gap: 14px; max-width: 560px; margin: 0 auto 28px; width: 100%; }
+.char-card { background: linear-gradient(135deg, rgba(201,168,76,0.04), transparent 50%), linear-gradient(180deg, var(--bg-card-light), var(--bg-card)); border: 1px solid var(--border-gold); border-radius: 6px; padding: 18px 18px 18px 22px; cursor: pointer; transition: all .25s; display: flex; align-items: center; gap: 16px; position: relative; -webkit-tap-highlight-color: transparent; box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(201,168,76,0.08); }
+.char-card::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, transparent, var(--gold-dim) 20%, var(--gold-dim) 80%, transparent); opacity: 0.5; }
+.char-card:active { border-color: var(--gold); transform: translateY(-1px); }
+.char-card-sigil { width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--bg-input), #161310); border: 2px solid var(--gold-dim); display: flex; align-items: center; justify-content: center; font-family: var(--font-decorative); font-weight: 700; font-size: 26px; color: var(--gold); flex-shrink: 0; text-shadow: 0 1px 2px rgba(0,0,0,0.6); box-shadow: inset 0 0 8px rgba(0,0,0,0.6); }
+.char-card-info { flex: 1; min-width: 0; }
+.char-card-name { font-family: var(--font-display); font-weight: 600; font-size: 19px; color: var(--cream); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.5px; }
+.char-card-sub { font-family: var(--font-tome); font-size: 14px; color: var(--cream-dim); font-style: italic; }
+.char-card-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.icon-btn { width: 36px; height: 36px; border-radius: 5px; border: 1px solid var(--border-light); background: var(--bg-input); color: var(--cream-dim); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all .2s; -webkit-tap-highlight-color: transparent; }
+.icon-btn:active { color: var(--gold); border-color: var(--gold-dim); background: var(--bg-hover); }
+.icon-btn.danger:active { color: var(--red); border-color: var(--red-dim); }
+.roster-empty { text-align: center; padding: 36px 16px; color: var(--cream-dim); font-family: var(--font-tome); font-style: italic; font-size: 15px; border: 1px dashed var(--border-gold); border-radius: 8px; max-width: 520px; margin: 0 auto 28px; }
+.roster-empty::before, .roster-empty::after { content: "❦"; display: block; color: var(--gold-dim); font-size: 18px; margin: 6px 0; }
+
+.roster-actions { display: flex; flex-direction: column; gap: 10px; max-width: 520px; margin: 0 auto; width: 100%; }
+.action-btn { padding: 15px 20px; border-radius: 6px; font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; gap: 12px; -webkit-tap-highlight-color: transparent; border: 1px solid var(--gold); background: linear-gradient(180deg, var(--gold-pale), var(--gold) 45%, var(--gold-deep)); color: #1a1308; text-shadow: 0 1px 0 rgba(255,225,150,0.4); box-shadow: inset 0 1px 0 rgba(255,235,180,0.5), inset 0 -1px 0 rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.4); }
+.action-btn.secondary { background: linear-gradient(180deg, var(--bg-card-light), var(--bg-card)); color: var(--gold); border: 1px solid var(--gold-dim); font-weight: 500; text-shadow: none; box-shadow: inset 0 1px 0 rgba(201,168,76,0.08), 0 2px 4px rgba(0,0,0,0.3); }
+.action-btn:active { transform: scale(0.98); }
+
+/* Sheet header */
+.app-header { padding: 12px 16px 14px; padding-top: calc(12px + env(safe-area-inset-top,0px)); background: linear-gradient(180deg, var(--bg-mid), var(--bg-deep)); border-bottom: 1px solid var(--border-gold); flex-shrink: 0; z-index: 50; display: flex; align-items: center; gap: 12px; position: relative; }
+.app-header::after { content: ""; position: absolute; bottom: -1px; left: 16px; right: 16px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); opacity: 0.4; }
+.header-back { width: 38px; height: 38px; border-radius: 5px; border: 1px solid var(--border-gold); background: var(--bg-input); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 1px 0 rgba(201,168,76,0.1); }
+.header-center { flex: 1; min-width: 0; text-align: center; }
+.app-title { font-family: var(--font-decorative); font-weight: 700; font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
+.char-header-name { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--cream); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.5px; }
+.char-header-sub { font-family: var(--font-tome); font-size: 13px; color: var(--cream-dim); font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.save-status { color: var(--green); font-size: 10px; margin-left: 8px; font-family: var(--font-body); font-style: italic; opacity: 0.8; }
+.content-area { flex: 1; padding: 18px 18px 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+/* Tab bar */
+.tab-bar { flex-shrink: 0; display: flex; background: linear-gradient(180deg, #1a1613, #0c0a08); border-top: 1px solid var(--border-gold); z-index: 100; padding-bottom: env(safe-area-inset-bottom,0px); position: relative; }
+.tab-bar::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: linear-gradient(to right, transparent 10%, var(--gold-dim), var(--gold) 50%, var(--gold-dim), transparent 90%); opacity: 0.7; }
+.tab-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 2px 9px; border: none; background: transparent; color: var(--cream-dim); cursor: pointer; transition: color .2s; font-family: var(--font-display); font-weight: 600; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; -webkit-tap-highlight-color: transparent; position: relative; }
+.tab-btn svg { color: var(--cream-dim); transition: all .2s; opacity: 0.85; }
+.tab-btn.active { color: var(--gold); }
+.tab-btn.active svg { color: var(--gold); opacity: 1; filter: drop-shadow(0 0 4px rgba(201,168,76,0.4)); }
+.tab-btn.active::before { content: ""; position: absolute; top: -1px; left: 18%; right: 18%; height: 2px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+.tab-btn.active::after { content: ""; position: absolute; bottom: 2px; left: 30%; right: 30%; height: 1px; background: var(--gold-dim); opacity: 0.5; }
+
+/* Cards & section titles */
+.section-title { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin: 8px 0 16px; display: flex; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.section-title::before, .section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold-dim), transparent); max-width: 120px; }
+.section-title.first { margin-top: 0; }
+.card { background: radial-gradient(ellipse at top, rgba(201,168,76,0.04), transparent 70%), linear-gradient(180deg, var(--bg-card-light), var(--bg-card)); border: 1px solid var(--border-gold); border-radius: 5px; padding: 18px 16px 16px; margin-bottom: 16px; position: relative; box-shadow: inset 0 1px 0 rgba(201,168,76,0.06), 0 2px 8px rgba(0,0,0,0.3); }
+.card::before { content: ""; position: absolute; inset: 3px; border: 1px solid var(--border); border-radius: 3px; pointer-events: none; opacity: 0.7; }
+
+/* Forms */
+.field-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; position: relative; }
+.field-group:last-child { margin-bottom: 0; }
+.field-label { font-family: var(--font-display); font-weight: 600; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dim); }
+.field-input, .field-select, .field-textarea { background: var(--bg-input); border: 1px solid var(--border); border-radius: 4px; color: var(--cream); padding: 10px 12px; font-family: var(--font-body); font-size: 16px; outline: none; transition: border-color .2s; width: 100%; -webkit-appearance: none; box-shadow: inset 0 1px 2px rgba(0,0,0,0.3); }
+.field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--gold-dim); }
+.field-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b7635' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+.field-select option { background: var(--bg-card); color: var(--cream); }
+.field-textarea { resize: vertical; min-height: 80px; line-height: 1.55; font-family: var(--font-tome); }
+.row { display: flex; gap: 12px; }
+.row > * { flex: 1; min-width: 0; }
+
+/* Combobox (searchable dropdown) */
+.combobox { position: relative; }
+.combo-dropdown { position: absolute; top: calc(100% + 4px); left: 0; right: 0; background: var(--bg-card); border: 1px solid var(--gold-dim); border-radius: 4px; max-height: 280px; overflow-y: auto; -webkit-overflow-scrolling: touch; z-index: 150; box-shadow: 0 8px 24px rgba(0,0,0,0.6); }
+.combo-option { padding: 10px 14px; font-family: var(--font-body); font-size: 15px; color: var(--cream); cursor: pointer; border-bottom: 1px solid var(--border); transition: background .15s; -webkit-tap-highlight-color: transparent; }
+.combo-option:last-child { border-bottom: none; }
+.combo-option:active, .combo-option.hl { background: var(--bg-hover); color: var(--gold-bright); }
+.combo-option .combo-source { font-size: 11px; color: var(--cream-dim); font-style: italic; margin-left: 6px; }
+.combo-option.custom { font-style: italic; color: var(--gold); background: rgba(201,168,76,0.06); }
+.combo-empty { padding: 14px; text-align: center; color: var(--cream-dim); font-style: italic; font-size: 14px; }
+
+/* Info pane */
+.info-pane { background: linear-gradient(180deg, rgba(201,168,76,0.04), transparent); border-left: 2px solid var(--gold-dim); padding: 10px 14px; margin-top: 8px; border-radius: 0 4px 4px 0; font-family: var(--font-tome); font-size: 14px; line-height: 1.6; color: var(--cream-dim); }
+.info-pane strong { color: var(--gold); font-family: var(--font-display); font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 4px; }
+.info-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 4px; font-size: 13px; }
+.info-row .label { color: var(--gold-dim); font-family: var(--font-display); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; margin-right: 4px; }
+
+/* Ability grid */
+.ability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ability-card { background: radial-gradient(circle at 50% 0%, rgba(201,168,76,0.08), transparent 70%), linear-gradient(180deg, var(--bg-card-light), var(--bg-card)); border: 1px solid var(--border-gold); border-radius: 8px; padding: 14px 10px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; box-shadow: inset 0 1px 0 rgba(201,168,76,0.08), 0 2px 6px rgba(0,0,0,0.3); }
+.ability-card::before { content: ""; position: absolute; inset: 3px; border: 1px solid var(--border); border-radius: 5px; pointer-events: none; opacity: 0.6; }
+.ability-name { font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: 2.5px; color: var(--gold); }
+.ability-mod { font-family: var(--font-decorative); font-weight: 700; font-size: 30px; color: var(--cream); line-height: 1; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.ability-score-input { width: 60px; text-align: center; background: var(--bg-input); border: 1px solid var(--border); border-radius: 18px; color: var(--cream-dim); padding: 4px 8px; font-family: var(--font-display); font-size: 13px; font-weight: 500; outline: none; -webkit-appearance: none; box-shadow: inset 0 1px 2px rgba(0,0,0,0.3); }
+.ability-score-input:focus { border-color: var(--gold-dim); color: var(--cream); }
+
+/* Saves & skills */
+.save-row, .skill-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 4px; border-bottom: 1px solid var(--border); }
+.save-row:last-child, .skill-row:last-child { border-bottom: none; }
+.save-left, .skill-left { display: flex; align-items: center; gap: 12px; }
+.check-btn { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border-light); background: var(--bg-input); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .2s; color: transparent; font-size: 13px; -webkit-tap-highlight-color: transparent; font-weight: 700; }
+.check-btn.checked { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-pale), var(--gold)); color: var(--bg-deep); box-shadow: 0 0 8px rgba(201,168,76,0.3); }
+.save-name { font-size: 15px; color: var(--cream); }
+.save-mod { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--gold); }
+.skill-pip { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border-light); background: var(--bg-input); cursor: pointer; transition: all .2s; font-size: 11px; display: flex; align-items: center; justify-content: center; color: transparent; -webkit-tap-highlight-color: transparent; font-weight: 700; }
+.skill-pip.prof { border-color: var(--gold); background: linear-gradient(180deg, var(--gold-pale), var(--gold)); color: var(--bg-deep); }
+.skill-pip.expert { border-color: var(--gold-bright); background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: var(--bg-deep); box-shadow: 0 0 6px rgba(232,198,90,0.4); }
+.skill-name { font-size: 15px; color: var(--cream); }
+.skill-ability { font-size: 12px; color: var(--cream-dim); margin-left: 5px; font-style: italic; }
+.skill-mod { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--gold); min-width: 32px; text-align: right; }
+
+/* Combat */
+.hp-bar-track { width: 100%; height: 16px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 10px 0; box-shadow: inset 0 1px 2px rgba(0,0,0,0.4); }
+.hp-bar-fill { height: 100%; border-radius: 7px; transition: width .4s ease, background .4s; box-shadow: inset 0 1px 0 rgba(255,255,255,0.15); }
+.hp-controls { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 12px; }
+.hp-btn { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border-gold); background: linear-gradient(180deg, var(--bg-card-light), var(--bg-card)); color: var(--cream); font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .15s; font-family: var(--font-display); font-weight: 700; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 1px 0 rgba(201,168,76,0.1), 0 2px 4px rgba(0,0,0,0.3); }
+.hp-btn:active { transform: scale(0.92); }
+.hp-btn.heal { border-color: var(--green-dim); color: var(--green); }
+.hp-btn.dmg { border-color: var(--red-dim); color: var(--red); }
+.hp-amount-input { width: 70px; text-align: center; background: var(--bg-input); border: 1px solid var(--border); border-radius: 5px; color: var(--cream); padding: 10px; font-size: 18px; font-family: var(--font-display); font-weight: 600; outline: none; -webkit-appearance: none; }
+.stat-boxes { display: flex; gap: 10px; margin-bottom: 16px; }
+.stat-box { flex: 1; background: radial-gradient(circle at 50% 0%, rgba(201,168,76,0.06), transparent 70%), linear-gradient(180deg, var(--bg-card-light), var(--bg-card)); border: 1px solid var(--border-gold); border-radius: 6px; padding: 14px 6px 12px; text-align: center; position: relative; box-shadow: inset 0 1px 0 rgba(201,168,76,0.06), 0 2px 4px rgba(0,0,0,0.3); }
+.stat-box::before { content: ""; position: absolute; inset: 3px; border: 1px solid var(--border); border-radius: 4px; pointer-events: none; opacity: 0.6; }
+.stat-box-label { font-family: var(--font-display); font-weight: 600; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 4px; position: relative; }
+.stat-box-value { font-family: var(--font-decorative); font-weight: 700; font-size: 26px; color: var(--cream); text-shadow: 0 2px 4px rgba(0,0,0,0.5); position: relative; }
+.stat-box-input { width: 100%; text-align: center; background: transparent; border: none; font-family: var(--font-decorative); font-weight: 700; font-size: 26px; color: var(--cream); outline: none; -webkit-appearance: none; position: relative; }
+.death-saves { display: flex; gap: 28px; justify-content: center; margin-top: 6px; }
+.death-group { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.death-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-family: var(--font-display); font-weight: 600; }
+.death-label.success { color: var(--green); }
+.death-label.failure { color: var(--red); }
+.death-pips { display: flex; gap: 8px; }
+.death-pip { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border-light); background: var(--bg-input); cursor: pointer; transition: all .2s; -webkit-tap-highlight-color: transparent; }
+.death-pip.success-on { border-color: var(--green); background: var(--green); box-shadow: 0 0 6px rgba(95,176,115,0.4); }
+.death-pip.failure-on { border-color: var(--red); background: var(--red); box-shadow: 0 0 6px rgba(196,64,64,0.4); }
+
+/* Lists */
+.add-btn { width: 100%; padding: 14px; border: 1px dashed var(--border-gold); border-radius: 6px; background: rgba(201,168,76,0.03); color: var(--gold-dim); font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all .2s; -webkit-tap-highlight-color: transparent; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.add-btn:active { background: rgba(201,168,76,0.08); color: var(--gold); border-color: var(--gold-dim); }
+.feature-card { background: linear-gradient(135deg, rgba(201,168,76,0.03), transparent 50%), linear-gradient(180deg, var(--bg-card-light), var(--bg-card)); border: 1px solid var(--border-gold); border-radius: 5px; padding: 14px 14px 14px 16px; margin-bottom: 10px; cursor: pointer; transition: all .2s; -webkit-tap-highlight-color: transparent; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+.feature-card::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 2px; background: var(--gold-dim); opacity: 0.5; border-radius: 1px; }
+.feature-card:active { border-color: var(--gold-dim); }
+.feature-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; gap: 10px; }
+.feature-name { font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--gold); letter-spacing: 0.5px; }
+.feature-source { font-family: var(--font-tome); font-size: 12px; color: var(--cream-dim); font-style: italic; margin-top: 2px; }
+.feature-desc { font-family: var(--font-tome); font-size: 14px; line-height: 1.55; color: var(--cream-dim); margin-top: 6px; }
+.equip-row { display: flex; align-items: center; gap: 10px; padding: 12px 4px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background .15s; -webkit-tap-highlight-color: transparent; }
+.equip-row:last-child { border-bottom: none; }
+.equip-row:active { background: rgba(201,168,76,0.04); }
+.equip-name { flex: 1; font-size: 15px; color: var(--cream); }
+.equip-note { color: var(--cream-dim); font-size: 13px; margin-left: 6px; font-style: italic; font-family: var(--font-tome); }
+.equip-qty { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--gold); min-width: 32px; text-align: center; }
+.currency-grid { display: flex; gap: 6px; }
+.currency-item { flex: 1; text-align: center; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 10px 4px 8px; box-shadow: inset 0 1px 0 rgba(201,168,76,0.05); }
+.currency-label { font-family: var(--font-display); font-weight: 700; font-size: 11px; letter-spacing: 1.5px; color: var(--gold-dim); margin-bottom: 4px; }
+.currency-input { width: 100%; text-align: center; background: transparent; border: none; color: var(--cream); font-family: var(--font-display); font-weight: 600; font-size: 18px; outline: none; -webkit-appearance: none; }
+.spell-slot-row { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--border); }
+.spell-slot-row:last-child { border-bottom: none; }
+.spell-slot-label { font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: 1.5px; color: var(--gold-dim); min-width: 60px; }
+.slot-pips { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+.slot-pip { width: 28px; height: 28px; border-radius: 5px; border: 2px solid var(--border-light); background: var(--bg-input); cursor: pointer; transition: all .2s; -webkit-tap-highlight-color: transparent; }
+.slot-pip.used { border-color: var(--blue); background: linear-gradient(180deg, #6ba3dc, var(--blue)); box-shadow: 0 0 5px rgba(90,143,200,0.4); }
+.spell-card { background: linear-gradient(135deg, rgba(201,168,76,0.03), transparent 50%), linear-gradient(180deg, var(--bg-card-light), var(--bg-card)); border: 1px solid var(--border-gold); border-radius: 5px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; transition: border-color .2s; -webkit-tap-highlight-color: transparent; }
+.spell-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.spell-name { font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--gold); letter-spacing: 0.5px; }
+.spell-level { font-family: var(--font-display); font-size: 11px; color: var(--cream-dim); letter-spacing: 1px; text-transform: uppercase; }
+.spell-meta { font-family: var(--font-tome); font-size: 13px; color: var(--cream-dim); margin-top: 4px; font-style: italic; }
+.spell-desc { font-family: var(--font-tome); font-size: 14px; line-height: 1.55; color: var(--cream-dim); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+
+/* Modal */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(2px); }
+.modal { background: radial-gradient(ellipse at top, rgba(201,168,76,0.08), transparent 70%), linear-gradient(180deg, var(--bg-mid), var(--bg-deep)); border: 1px solid var(--gold-dim); border-radius: 6px; padding: 24px; width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch; position: relative; box-shadow: 0 12px 40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(201,168,76,0.1); }
+.modal::before { content: ""; position: absolute; inset: 4px; border: 1px solid var(--border); border-radius: 4px; pointer-events: none; opacity: 0.5; }
+.modal-title { font-family: var(--font-decorative); font-weight: 700; font-size: 17px; color: var(--gold); margin-bottom: 18px; text-align: center; letter-spacing: 3px; text-transform: uppercase; position: relative; }
+.modal-title::after { content: ""; display: block; width: 80px; height: 1px; background: linear-gradient(to right, transparent, var(--gold-dim), transparent); margin: 8px auto 0; }
+.modal-actions { display: flex; gap: 10px; margin-top: 22px; }
+.btn { flex: 1; padding: 12px; border-radius: 5px; border: 1px solid var(--border-gold); background: linear-gradient(180deg, var(--bg-card-light), var(--bg-card)); color: var(--cream); font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all .2s; -webkit-tap-highlight-color: transparent; box-shadow: inset 0 1px 0 rgba(201,168,76,0.06); }
+.btn:active { transform: scale(0.98); }
+.btn.primary { background: linear-gradient(180deg, var(--gold-pale), var(--gold) 50%, var(--gold-deep)); color: #1a1308; border-color: var(--gold); font-weight: 700; }
+.btn.danger { border-color: var(--red-dim); color: var(--red); }
+.modal-text { color: var(--cream-dim); font-family: var(--font-tome); font-size: 15px; line-height: 1.55; text-align: center; margin-bottom: 8px; }
+.prof-bonus-badge { display: inline-block; background: linear-gradient(180deg, var(--bg-input), var(--bg-card)); border: 1px solid var(--gold-dim); border-radius: 18px; padding: 3px 14px; font-family: var(--font-display); font-weight: 600; font-size: 12px; letter-spacing: 1px; color: var(--gold); }
+.empty-state { text-align: center; padding: 28px 16px; color: var(--cream-dim); font-family: var(--font-tome); font-style: italic; font-size: 14px; }
+.empty-state::before { content: "❦"; display: block; color: var(--gold-dim); font-size: 18px; margin-bottom: 6px; opacity: 0.6; }
+.inline-note { font-family: var(--font-tome); font-size: 12px; color: var(--cream-dim); font-style: italic; margin-top: 2px; text-align: center; }
+.conditions-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+.condition-tag { padding: 7px 14px; border-radius: 16px; border: 1px solid var(--border-light); background: var(--bg-input); color: var(--cream-dim); font-family: var(--font-body); font-size: 13px; cursor: pointer; transition: all .2s; -webkit-tap-highlight-color: transparent; }
+.condition-tag.active { border-color: var(--red); background: linear-gradient(180deg, #a64545, var(--red-dim)); color: var(--cream); box-shadow: 0 0 6px rgba(196,64,64,0.3); }
+.divider { height: 1px; background: linear-gradient(to right, transparent, var(--gold-dim), transparent); margin: 18px 0; opacity: 0.4; }
+
+@media (max-width: 500px) {
+  .ability-grid { grid-template-columns: repeat(2, 1fr); }
+  .roster-title { font-size: 30px; letter-spacing: 4px; }
+  .tab-btn { font-size: 8px; letter-spacing: 1px; padding: 9px 1px 8px; }
+}
+@supports (-webkit-touch-callout: none) {
+  .field-input, .field-select, .field-textarea, .ability-score-input, .hp-amount-input, .stat-box-input, .currency-input, .combo-option { font-size: 16px; }
+}
+.content-area::-webkit-scrollbar, .roster-wrap::-webkit-scrollbar, .combo-dropdown::-webkit-scrollbar, .modal::-webkit-scrollbar { width: 4px; }
+.content-area::-webkit-scrollbar-thumb, .roster-wrap::-webkit-scrollbar-thumb, .combo-dropdown::-webkit-scrollbar-thumb, .modal::-webkit-scrollbar-thumb { background: var(--border-gold); border-radius: 2px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="env,react">
+const { useState, useEffect, useCallback, useRef, useMemo } = React;
+
+const Icon = {
+  Scroll: ({size=22}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V4z"/><path d="M5 4a3 3 0 0 0-3 3v1h3"/><path d="M19 20a3 3 0 0 0 3-3v-1h-3"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>,
+  Sword: ({size=22}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>,
+  Target: ({size=22}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg>,
+  Shield: ({size=22}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5l-8-3z"/><path d="M12 8v6M9 11h6"/></svg>,
+  Star: ({size=22}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l2.4 5.4 5.6.6-4.2 4 1.2 5.8L12 16l-5 2.8 1.2-5.8L4 9l5.6-.6L12 3z"/></svg>,
+  Pouch: ({size=22}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9c0-1 1-2 2-2h8c1 0 2 1 2 2l1.5 9c.2 1.2-.7 2-1.7 2H6.2c-1 0-1.9-.8-1.7-2L6 9z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/><path d="M9 13c.5.5 1.5 1 3 1s2.5-.5 3-1"/></svg>,
+  Flame: ({size=22}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 1-5 0 0 2 1 2 3 1-2 1-5 2-8z"/><path d="M12 14c1 1 2 1.5 2 3a2 2 0 0 1-4 0c0-1 1-1.5 2-3z"/></svg>,
+  Back: ({size=18}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6"/></svg>,
+  Plus: ({size=16}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M12 5v14M5 12h14"/></svg>,
+  Edit: ({size=16}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>,
+  Copy: ({size=16}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>,
+  Trash: ({size=16}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>,
+  Flourish: ({size=14}) => <svg width={size*2} height={size} viewBox="0 0 28 14" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"><path d="M2 7c2 0 3-2 5-2s3 4 5 4 3-4 5-4 3 2 5 2"/><circle cx="14" cy="7" r="0.8" fill="currentColor"/></svg>,
+};
+
+const RACES_DATA = [
+  { name: "Dragonborn", source: "PHB", asi: "+2 STR, +1 CHA", speed: 30, size: "Medium",
+    traits: "Draconic Ancestry (choose color), Breath Weapon (based on ancestry), Damage Resistance to your ancestry's damage type. Languages: Common, Draconic.",
+    subraceLabel: "Draconic Ancestry",
+    subraces: [
+      { name: "Black", desc: "Acid damage, 5×30 ft line, DEX save." },
+      { name: "Blue", desc: "Lightning damage, 5×30 ft line, DEX save." },
+      { name: "Brass", desc: "Fire damage, 5×30 ft line, DEX save." },
+      { name: "Bronze", desc: "Lightning damage, 5×30 ft line, DEX save." },
+      { name: "Copper", desc: "Acid damage, 5×30 ft line, DEX save." },
+      { name: "Gold", desc: "Fire damage, 15 ft cone, DEX save." },
+      { name: "Green", desc: "Poison damage, 15 ft cone, CON save." },
+      { name: "Red", desc: "Fire damage, 15 ft cone, DEX save." },
+      { name: "Silver", desc: "Cold damage, 15 ft cone, CON save." },
+      { name: "White", desc: "Cold damage, 15 ft cone, CON save." },
+    ]},
+  { name: "Dwarf", source: "PHB", asi: "+2 CON", speed: 25, size: "Medium",
+    traits: "Darkvision 60ft, Dwarven Resilience (adv. vs poison, poison resistance), Dwarven Combat Training, Tool Proficiency, Stonecunning. Languages: Common, Dwarvish.",
+    subraces: [
+      { name: "Hill Dwarf", desc: "+1 WIS, Dwarven Toughness (+1 max HP per level)." },
+      { name: "Mountain Dwarf", desc: "+2 STR, Light & Medium Armor proficiency." },
+      { name: "Duergar", desc: "+1 STR, Superior Darkvision 120ft, Duergar Magic, Sunlight Sensitivity." },
+    ]},
+  { name: "Elf", source: "PHB", asi: "+2 DEX", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Keen Senses (Perception prof), Fey Ancestry (adv. vs charm, no magic sleep), Trance (4hr long rest). Languages: Common, Elvish.",
+    subraces: [
+      { name: "High Elf", desc: "+1 INT, wizard cantrip, weapon training, extra language." },
+      { name: "Wood Elf", desc: "+1 WIS, Speed 35, Fleet of Foot, Mask of the Wild." },
+      { name: "Drow (Dark Elf)", desc: "+1 CHA, Superior Darkvision 120ft, Drow Magic, Sunlight Sensitivity." },
+      { name: "Eladrin", desc: "+1 INT or CHA, Fey Step (teleport 30ft bonus action)." },
+      { name: "Sea Elf", desc: "+1 CON, swim 30ft, friends of the sea, water breathing." },
+      { name: "Shadar-kai", desc: "+1 CON, Necrotic Resistance, Blessing of the Raven Queen." },
+    ]},
+  { name: "Gnome", source: "PHB", asi: "+2 INT", speed: 25, size: "Small",
+    traits: "Darkvision 60ft, Gnome Cunning (adv. on INT/WIS/CHA saves vs magic). Languages: Common, Gnomish.",
+    subraces: [
+      { name: "Forest Gnome", desc: "+1 DEX, Minor Illusion cantrip, Speak with Small Beasts." },
+      { name: "Rock Gnome", desc: "+1 CON, Artificer's Lore, Tinker." },
+      { name: "Deep Gnome", desc: "+1 DEX, Superior Darkvision 120ft, Stone Camouflage." },
+    ]},
+  { name: "Half-Elf", source: "PHB", asi: "+2 CHA, +1 to two others", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Fey Ancestry, Skill Versatility (two skills of choice). Languages: Common, Elvish, +1." },
+  { name: "Half-Orc", source: "PHB", asi: "+2 STR, +1 CON", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Menacing (Intimidation prof), Relentless Endurance (drop to 1 HP 1/long rest), Savage Attacks (extra crit die). Languages: Common, Orc." },
+  { name: "Halfling", source: "PHB", asi: "+2 DEX", speed: 25, size: "Small",
+    traits: "Lucky (reroll 1s on d20), Brave (adv. vs frightened), Halfling Nimbleness. Languages: Common, Halfling.",
+    subraces: [
+      { name: "Lightfoot", desc: "+1 CHA, Naturally Stealthy (hide behind larger creatures)." },
+      { name: "Stout", desc: "+1 CON, Stout Resilience (poison resistance, adv. vs poison)." },
+      { name: "Ghostwise", desc: "+1 WIS, Silent Speech (telepathy 30ft to one creature)." },
+    ]},
+  { name: "Human", source: "PHB", asi: "+1 to all", speed: 30, size: "Medium",
+    traits: "Extra Language. Languages: Common, +1." },
+  { name: "Human (Variant)", source: "PHB", asi: "+1 to two abilities", speed: 30, size: "Medium",
+    traits: "Skill proficiency of choice, Feat of choice. Languages: Common, +1." },
+  { name: "Tiefling", source: "PHB", asi: "+2 CHA, +1 INT", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Hellish Resistance (fire), Infernal Legacy (Thaumaturgy; Hellish Rebuke at 3rd; Darkness at 5th). Languages: Common, Infernal.",
+    subraceLabel: "Infernal Bloodline",
+    subraces: [
+      { name: "Asmodeus", desc: "Standard: Thaumaturgy / Hellish Rebuke / Darkness." },
+      { name: "Baalzebul", desc: "Thaumaturgy / Ray of Sickness / Crown of Madness." },
+      { name: "Dispater", desc: "Thaumaturgy / Disguise Self / Invisibility." },
+      { name: "Fierna", desc: "Friends / Charm Person / Suggestion." },
+      { name: "Glasya", desc: "Minor Illusion / Disguise Self / Invisibility." },
+      { name: "Levistus", desc: "+1 CON. Ray of Frost / Armor of Agathys / Darkness." },
+      { name: "Mammon", desc: "Mage Hand / Tenser's Floating Disk / Arcane Lock." },
+      { name: "Mephistopheles", desc: "Mage Hand / Burning Hands / Flame Blade." },
+      { name: "Zariel", desc: "+1 STR. Thaumaturgy / Searing Smite / Branding Smite." },
+      { name: "Variant: Devil's Tongue", desc: "+2 CHA. Vicious Mockery / Charm Person / Enthrall." },
+      { name: "Variant: Hellfire", desc: "+2 CHA. Thaumaturgy / Burning Hands / Darkness." },
+      { name: "Variant: Winged", desc: "+2 CHA. 30 ft fly speed." },
+    ]},
+  { name: "Aarakocra", source: "EEPC", asi: "+2 DEX, +1 WIS", speed: "25, fly 50", size: "Medium",
+    traits: "Flight 50ft (no medium/heavy armor), Talons (1d4 slashing). Languages: Common, Aarakocra, Auran." },
+  { name: "Aasimar", source: "VGtM", asi: "+2 CHA", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Celestial Resistance (necrotic/radiant), Healing Hands, Light cantrip. Languages: Common, Celestial.",
+    subraces: [
+      { name: "Protector", desc: "+1 WIS, Radiant Soul (wings + radiant dmg, 1/long rest at 3rd)." },
+      { name: "Scourge", desc: "+1 CON, Radiant Consumption (aura + radiant dmg, 1/long rest at 3rd)." },
+      { name: "Fallen", desc: "+1 STR, Necrotic Shroud (wings + necrotic + frighten, 1/long rest at 3rd)." },
+    ]},
+  { name: "Bugbear", source: "VGtM", asi: "+2 STR, +1 DEX", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Long-Limbed (+5ft melee reach), Powerful Build, Sneaky, Surprise Attack (+2d6 dmg). Languages: Common, Goblin." },
+  { name: "Centaur", source: "MOoT", asi: "+2 STR, +1 WIS", speed: 40, size: "Medium",
+    traits: "Fey type, Charge (extra dmg + knockdown after 30ft move + melee), Hooves (1d4), Equine Build, Survivor. Languages: Common, Sylvan." },
+  { name: "Changeling", source: "ERftLW", asi: "+2 CHA, +1 to one", speed: 30, size: "Medium",
+    traits: "Shapechanger (any Medium humanoid), Changeling Instincts (two skills). Languages: Common, +2." },
+  { name: "Firbolg", source: "VGtM", asi: "+2 WIS, +1 STR", speed: 30, size: "Medium",
+    traits: "Firbolg Magic (Detect Magic, Disguise Self), Hidden Step (invisible bonus action, 1/short rest), Powerful Build, Speech of Beast and Leaf. Languages: Common, Elvish, Giant." },
+  { name: "Genasi", source: "EEPC", asi: "+2 CON", speed: 30, size: "Medium",
+    traits: "Languages: Common, Primordial.",
+    subraces: [
+      { name: "Air Genasi", desc: "+1 DEX, Unending Breath, Levitate 1/long rest." },
+      { name: "Earth Genasi", desc: "+1 STR, Earth Walk, Pass without Trace 1/long rest." },
+      { name: "Fire Genasi", desc: "+1 INT, Darkvision 60ft, Fire Resistance, Produce Flame / Burning Hands." },
+      { name: "Water Genasi", desc: "+1 WIS, Acid Resistance, swim 30ft, breathe water." },
+    ]},
+  { name: "Githyanki", source: "MToF", asi: "+2 STR, +1 INT", speed: 30, size: "Medium",
+    traits: "Decadent Mastery, Martial Prodigy (light/medium armor + sword profs), Githyanki Psionics (Mage Hand; Jump 3rd; Misty Step 5th). Languages: Common, Gith." },
+  { name: "Githzerai", source: "MToF", asi: "+2 WIS, +1 INT", speed: 30, size: "Medium",
+    traits: "Mental Discipline (adv. vs charm/fear), Githzerai Psionics (Mage Hand; Shield 3rd; Detect Thoughts 5th). Languages: Common, Gith." },
+  { name: "Goblin", source: "VGtM", asi: "+2 DEX, +1 CON", speed: 30, size: "Small",
+    traits: "Darkvision 60ft, Fury of the Small (+dmg = level vs larger, 1/short rest), Nimble Escape (Disengage/Hide bonus action). Languages: Common, Goblin." },
+  { name: "Goliath", source: "VGtM", asi: "+2 STR, +1 CON", speed: 30, size: "Medium",
+    traits: "Natural Athlete (Athletics prof), Stone's Endurance (reduce dmg 1d12+CON 1/short rest), Powerful Build, Mountain Born. Languages: Common, Giant." },
+  { name: "Hobgoblin", source: "VGtM", asi: "+2 CON, +1 INT", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Martial Training, Saving Face (add up to 5 to roll based on allies, 1/short rest). Languages: Common, Goblin." },
+  { name: "Kalashtar", source: "ERftLW", asi: "+2 WIS, +1 CHA", speed: 30, size: "Medium",
+    traits: "Dual Mind (adv. on WIS saves), Mental Discipline (psychic resistance), Mind Link, Severed from Dreams. Languages: Common, Quori, +1." },
+  { name: "Kenku", source: "VGtM", asi: "+2 DEX, +1 WIS", speed: 30, size: "Medium",
+    traits: "Expert Forgery, Mimicry, Kenku Training (two of Acrobatics/Deception/Stealth/Sleight). Languages: Common (read only, speak via mimicry)." },
+  { name: "Kobold", source: "VGtM", asi: "+2 DEX, -2 STR", speed: 30, size: "Small",
+    traits: "Darkvision 60ft, Grovel/Cower/Beg (allies adv. 1/short rest), Pack Tactics, Sunlight Sensitivity. Languages: Common, Draconic." },
+  { name: "Leonin", source: "MOoT", asi: "+2 STR, +1 CON", speed: 35, size: "Medium",
+    traits: "Darkvision 60ft, Claws (1d4), Hunter's Instincts (skill prof), Daunting Roar (15ft frighten 1/short rest). Languages: Common, Leonin." },
+  { name: "Lizardfolk", source: "VGtM", asi: "+2 CON, +1 WIS", speed: 30, size: "Medium",
+    traits: "Bite (1d6), Cunning Artisan, Hold Breath 15min, Natural Armor (13+DEX), Hungry Jaws. Languages: Common, Draconic." },
+  { name: "Loxodon", source: "GGtR", asi: "+2 CON, +1 WIS", speed: 30, size: "Medium",
+    traits: "Loxodon Serenity (adv. vs charm/fear), Natural Armor (12+WIS), Trunk, Keen Smell, Powerful Build. Languages: Common, Loxodon." },
+  { name: "Minotaur", source: "MOoT", asi: "+2 STR, +1 CON", speed: 30, size: "Medium",
+    traits: "Horns (1d6), Goring Rush, Hammering Horns, Labyrinthine Recall. Languages: Common, Minotaur." },
+  { name: "Orc", source: "VGtM", asi: "+2 STR, +1 CON", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Aggressive (bonus action move toward enemy), Menacing, Powerful Build. Languages: Common, Orc." },
+  { name: "Satyr", source: "MOoT", asi: "+2 CHA, +1 DEX", speed: 35, size: "Medium",
+    traits: "Fey type, Ram (1d4 + 5ft push), Magic Resistance (adv. vs spells), Mirthful Leaps, Reveler. Languages: Common, Sylvan." },
+  { name: "Shifter", source: "ERftLW", asi: "varies by subrace", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Shifting (bonus action temp HP + subrace ability, 1/short rest).",
+    subraces: [
+      { name: "Beasthide", desc: "+1 CON, +1 STR. Extra temp HP. +1 AC while shifted." },
+      { name: "Longtooth", desc: "+1 STR, +1 CHA. Bite 1d6+STR while shifted." },
+      { name: "Swiftstride", desc: "+1 DEX, +1 CHA. +10 speed, reaction step while shifted." },
+      { name: "Wildhunt", desc: "+1 WIS, +1 STR. No advantage vs you, adv. WIS save while shifted." },
+    ]},
+  { name: "Tabaxi", source: "VGtM", asi: "+2 DEX, +1 CHA", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Feline Agility (double speed for one turn), Cat's Claws (1d4, climb 20ft), Cat's Talent (Perception + Stealth prof). Languages: Common, +1." },
+  { name: "Tortle", source: "TP", asi: "+2 STR, +1 WIS", speed: 30, size: "Medium",
+    traits: "Claws (1d4 + STR), Hold Breath 1hr, Natural Armor (17, no DEX), Shell Defense. Languages: Common, Aquan." },
+  { name: "Triton", source: "VGtM", asi: "+1 STR, +1 CON, +1 CHA", speed: 30, size: "Medium",
+    traits: "Amphibious, Control Air and Water (Fog Cloud; Gust of Wind 3rd; Wall of Water 5th), Emissary of the Sea, Guardians of the Depths, swim 30ft. Languages: Common, Primordial." },
+  { name: "Warforged", source: "ERftLW", asi: "+2 CON, +1 to one", speed: 30, size: "Medium",
+    traits: "Constructed Resilience (immune disease, no need to eat/sleep/breathe, poison resistance), Sentry's Rest, Integrated Protection (+1 AC), Specialized Design. Languages: Common, +1." },
+  { name: "Yuan-ti Pureblood", source: "VGtM", asi: "+2 CHA, +1 INT", speed: 30, size: "Medium",
+    traits: "Darkvision 60ft, Innate Spellcasting (Poison Spray; Animal Friendship to snakes; Suggestion 1/long rest), Magic Resistance, Poison Immunity. Languages: Common, Abyssal, Draconic." },
+];
+
+const CLASSES_DATA = [
+  { name: "Barbarian", hd: 12, saves: "STR, CON", primary: "STR", armor: "Light, Medium, Shields", weapons: "Simple, Martial", subclassLabel: "Primal Path", subclassLevel: 3,
+    subclasses: [
+      { name: "Path of the Berserker", source: "PHB" }, { name: "Path of the Totem Warrior", source: "PHB" },
+      { name: "Path of the Ancestral Guardian", source: "XGE" }, { name: "Path of the Storm Herald", source: "XGE" },
+      { name: "Path of the Zealot", source: "XGE" }, { name: "Path of the Battlerager", source: "SCAG" },
+      { name: "Path of the Beast", source: "TCE" }, { name: "Path of Wild Magic", source: "TCE" },
+    ]},
+  { name: "Bard", hd: 8, saves: "DEX, CHA", primary: "CHA", armor: "Light", weapons: "Simple, hand crossbows, longswords, rapiers, shortswords", subclassLabel: "Bard College", subclassLevel: 3,
+    subclasses: [
+      { name: "College of Lore", source: "PHB" }, { name: "College of Valor", source: "PHB" },
+      { name: "College of Glamour", source: "XGE" }, { name: "College of Swords", source: "XGE" },
+      { name: "College of Whispers", source: "XGE" }, { name: "College of Eloquence", source: "TCE" },
+      { name: "College of Creation", source: "TCE" }, { name: "College of Spirits", source: "VRGtR" },
+    ]},
+  { name: "Cleric", hd: 8, saves: "WIS, CHA", primary: "WIS", armor: "Light, Medium, Shields", weapons: "Simple", subclassLabel: "Divine Domain", subclassLevel: 1,
+    subclasses: [
+      { name: "Knowledge Domain", source: "PHB" }, { name: "Life Domain", source: "PHB" }, { name: "Light Domain", source: "PHB" },
+      { name: "Nature Domain", source: "PHB" }, { name: "Tempest Domain", source: "PHB" }, { name: "Trickery Domain", source: "PHB" },
+      { name: "War Domain", source: "PHB" }, { name: "Death Domain", source: "DMG" }, { name: "Arcana Domain", source: "SCAG" },
+      { name: "Forge Domain", source: "XGE" }, { name: "Grave Domain", source: "XGE" }, { name: "Order Domain", source: "TCE" },
+      { name: "Peace Domain", source: "TCE" }, { name: "Twilight Domain", source: "TCE" },
+    ]},
+  { name: "Druid", hd: 8, saves: "INT, WIS", primary: "WIS", armor: "Light, Medium, Shields (no metal)", weapons: "Clubs, daggers, darts, javelins, maces, quarterstaffs, scimitars, sickles, slings, spears", subclassLabel: "Druid Circle", subclassLevel: 2,
+    subclasses: [
+      { name: "Circle of the Land", source: "PHB" }, { name: "Circle of the Moon", source: "PHB" },
+      { name: "Circle of Dreams", source: "XGE" }, { name: "Circle of the Shepherd", source: "XGE" },
+      { name: "Circle of Spores", source: "TCE" }, { name: "Circle of Stars", source: "TCE" }, { name: "Circle of Wildfire", source: "TCE" },
+    ]},
+  { name: "Fighter", hd: 10, saves: "STR, CON", primary: "STR or DEX", armor: "All armor, Shields", weapons: "Simple, Martial", subclassLabel: "Martial Archetype", subclassLevel: 3,
+    subclasses: [
+      { name: "Champion", source: "PHB" }, { name: "Battle Master", source: "PHB" }, { name: "Eldritch Knight", source: "PHB" },
+      { name: "Purple Dragon Knight", source: "SCAG" }, { name: "Arcane Archer", source: "XGE" },
+      { name: "Cavalier", source: "XGE" }, { name: "Samurai", source: "XGE" }, { name: "Echo Knight", source: "EGtW" },
+      { name: "Psi Warrior", source: "TCE" }, { name: "Rune Knight", source: "TCE" },
+    ]},
+  { name: "Monk", hd: 8, saves: "STR, DEX", primary: "DEX & WIS", armor: "None", weapons: "Simple, shortswords", subclassLabel: "Monastic Tradition", subclassLevel: 3,
+    subclasses: [
+      { name: "Way of the Open Hand", source: "PHB" }, { name: "Way of Shadow", source: "PHB" },
+      { name: "Way of the Four Elements", source: "PHB" }, { name: "Way of the Long Death", source: "SCAG" },
+      { name: "Way of the Sun Soul", source: "SCAG" }, { name: "Way of the Drunken Master", source: "XGE" },
+      { name: "Way of the Kensei", source: "XGE" }, { name: "Way of Mercy", source: "TCE" }, { name: "Way of the Astral Self", source: "TCE" },
+    ]},
+  { name: "Paladin", hd: 10, saves: "WIS, CHA", primary: "STR & CHA", armor: "All armor, Shields", weapons: "Simple, Martial", subclassLabel: "Sacred Oath", subclassLevel: 3,
+    subclasses: [
+      { name: "Oath of Devotion", source: "PHB" }, { name: "Oath of the Ancients", source: "PHB" },
+      { name: "Oath of Vengeance", source: "PHB" }, { name: "Oathbreaker", source: "DMG" },
+      { name: "Oath of the Crown", source: "SCAG" }, { name: "Oath of Conquest", source: "XGE" },
+      { name: "Oath of Redemption", source: "XGE" }, { name: "Oath of Glory", source: "TCE" }, { name: "Oath of the Watchers", source: "TCE" },
+    ]},
+  { name: "Ranger", hd: 10, saves: "STR, DEX", primary: "DEX & WIS", armor: "Light, Medium, Shields", weapons: "Simple, Martial", subclassLabel: "Ranger Archetype", subclassLevel: 3,
+    subclasses: [
+      { name: "Hunter", source: "PHB" }, { name: "Beast Master", source: "PHB" },
+      { name: "Gloom Stalker", source: "XGE" }, { name: "Horizon Walker", source: "XGE" }, { name: "Monster Slayer", source: "XGE" },
+      { name: "Fey Wanderer", source: "TCE" }, { name: "Swarmkeeper", source: "TCE" },
+    ]},
+  { name: "Rogue", hd: 8, saves: "DEX, INT", primary: "DEX", armor: "Light", weapons: "Simple, hand crossbows, longswords, rapiers, shortswords", subclassLabel: "Roguish Archetype", subclassLevel: 3,
+    subclasses: [
+      { name: "Thief", source: "PHB" }, { name: "Assassin", source: "PHB" }, { name: "Arcane Trickster", source: "PHB" },
+      { name: "Mastermind", source: "SCAG" }, { name: "Swashbuckler", source: "SCAG" },
+      { name: "Inquisitive", source: "XGE" }, { name: "Scout", source: "XGE" }, { name: "Soulknife", source: "TCE" }, { name: "Phantom", source: "TCE" },
+    ]},
+  { name: "Sorcerer", hd: 6, saves: "CON, CHA", primary: "CHA", armor: "None", weapons: "Daggers, darts, slings, quarterstaffs, light crossbows", subclassLabel: "Sorcerous Origin", subclassLevel: 1,
+    subclasses: [
+      { name: "Draconic Bloodline", source: "PHB" }, { name: "Wild Magic", source: "PHB" },
+      { name: "Divine Soul", source: "XGE" }, { name: "Shadow Magic", source: "XGE" }, { name: "Storm Sorcery", source: "XGE" },
+      { name: "Aberrant Mind", source: "TCE" }, { name: "Clockwork Soul", source: "TCE" },
+    ]},
+  { name: "Warlock", hd: 8, saves: "WIS, CHA", primary: "CHA", armor: "Light", weapons: "Simple", subclassLabel: "Otherworldly Patron", subclassLevel: 1,
+    subclasses: [
+      { name: "The Archfey", source: "PHB" }, { name: "The Fiend", source: "PHB" }, { name: "The Great Old One", source: "PHB" },
+      { name: "The Undying", source: "SCAG" }, { name: "The Celestial", source: "XGE" }, { name: "The Hexblade", source: "XGE" },
+      { name: "The Fathomless", source: "TCE" },
+      { name: "The Genie (Dao)", source: "TCE" }, { name: "The Genie (Djinni)", source: "TCE" },
+      { name: "The Genie (Efreeti)", source: "TCE" }, { name: "The Genie (Marid)", source: "TCE" },
+      { name: "The Undead", source: "VRGtR" },
+    ]},
+  { name: "Wizard", hd: 6, saves: "INT, WIS", primary: "INT", armor: "None", weapons: "Daggers, darts, slings, quarterstaffs, light crossbows", subclassLabel: "Arcane Tradition", subclassLevel: 2,
+    subclasses: [
+      { name: "School of Abjuration", source: "PHB" }, { name: "School of Conjuration", source: "PHB" },
+      { name: "School of Divination", source: "PHB" }, { name: "School of Enchantment", source: "PHB" },
+      { name: "School of Evocation", source: "PHB" }, { name: "School of Illusion", source: "PHB" },
+      { name: "School of Necromancy", source: "PHB" }, { name: "School of Transmutation", source: "PHB" },
+      { name: "Bladesinging", source: "TCE" }, { name: "War Magic", source: "XGE" },
+      { name: "Chronurgy Magic", source: "EGtW" }, { name: "Graviturgy Magic", source: "EGtW" },
+      { name: "Order of Scribes", source: "TCE" },
+    ]},
+  { name: "Artificer", hd: 8, saves: "CON, INT", primary: "INT", armor: "Light, Medium, Shields", weapons: "Simple, hand crossbows", subclassLabel: "Artificer Specialist", subclassLevel: 3,
+    subclasses: [
+      { name: "Alchemist", source: "TCE" }, { name: "Armorer", source: "TCE" },
+      { name: "Artillerist", source: "TCE" }, { name: "Battle Smith", source: "TCE" },
+    ]},
+  { name: "Blood Hunter", hd: 10, saves: "DEX, INT", primary: "STR/DEX & INT", armor: "Light, Medium, Shields", weapons: "Simple, Martial", subclassLabel: "Blood Hunter Order", subclassLevel: 3,
+    subclasses: [
+      { name: "Order of the Ghostslayer", source: "MMW" }, { name: "Order of the Lycan", source: "MMW" },
+      { name: "Order of the Mutant", source: "MMW" }, { name: "Order of the Profane Soul", source: "MMW" },
+    ]},
+];
+
+
+const BACKGROUNDS_DATA = [
+  { name: "Acolyte", source: "PHB", skills: "Insight, Religion", tools: "—", langs: "Two of choice", feature: "Shelter of the Faithful — fellow worshippers will house you." },
+  { name: "Anthropologist", source: "ToA", skills: "Insight, Religion", tools: "—", langs: "Two of choice", feature: "Adept Linguist — pick up language basics quickly." },
+  { name: "Archaeologist", source: "ToA", skills: "History, Survival", tools: "Cartographer's or Navigator's tools", langs: "One of choice", feature: "Dust Digger — knowledge of historic sites and ruins." },
+  { name: "Athlete", source: "SCAG", skills: "Acrobatics, Athletics", tools: "Vehicles (land)", langs: "One of choice", feature: "Echoes of Victory — fame from athletic achievements." },
+  { name: "Charlatan", source: "PHB", skills: "Deception, Sleight of Hand", tools: "Disguise kit, forgery kit", langs: "—", feature: "False Identity — second persona with documentation." },
+  { name: "City Watch", source: "SCAG", skills: "Athletics, Insight", tools: "—", langs: "Two of choice", feature: "Watcher's Eye — info from city watch contacts." },
+  { name: "Clan Crafter", source: "SCAG", skills: "History, Insight", tools: "One artisan's tool", langs: "Dwarvish", feature: "Respect of the Stout Folk — free room and board among dwarves." },
+  { name: "Cloistered Scholar", source: "SCAG", skills: "History + Arcana/Nature/Religion", tools: "—", langs: "Two of choice", feature: "Library Access — entry to your home library." },
+  { name: "Courtier", source: "SCAG", skills: "Insight, Persuasion", tools: "—", langs: "Two of choice", feature: "Court Functionary — navigate bureaucracy with ease." },
+  { name: "Criminal", source: "PHB", skills: "Deception, Stealth", tools: "Gaming set, thieves' tools", langs: "—", feature: "Criminal Contact — reliable underworld contact." },
+  { name: "Entertainer", source: "PHB", skills: "Acrobatics, Performance", tools: "Disguise kit, one musical instrument", langs: "—", feature: "By Popular Demand — earn modest living performing." },
+  { name: "Faction Agent", source: "SCAG", skills: "Insight + Arcana/History/Religion/Nature", tools: "—", langs: "Two of choice", feature: "Safe Haven — faction resources and contacts." },
+  { name: "Far Traveler", source: "SCAG", skills: "Insight, Perception", tools: "One gaming set or instrument", langs: "Any one", feature: "All Eyes On You — others curious about your origins." },
+  { name: "Folk Hero", source: "PHB", skills: "Animal Handling, Survival", tools: "One artisan's tool, vehicles (land)", langs: "—", feature: "Rustic Hospitality — common folk shelter you." },
+  { name: "Gladiator", source: "PHB", skills: "Acrobatics, Performance", tools: "Disguise kit, unusual weapon", langs: "—", feature: "By Popular Demand — work in arenas." },
+  { name: "Guild Artisan", source: "PHB", skills: "Insight, Persuasion", tools: "One artisan's tool", langs: "One of choice", feature: "Guild Membership — guild support and resources." },
+  { name: "Guild Merchant", source: "PHB", skills: "Insight, Persuasion", tools: "Navigator's tools or one language", langs: "One of choice", feature: "Guild Membership — guild support and resources." },
+  { name: "Hermit", source: "PHB", skills: "Medicine, Religion", tools: "Herbalism kit", langs: "One of choice", feature: "Discovery — unique insight gained during solitude." },
+  { name: "Inheritor", source: "SCAG", skills: "Survival + Arcana/History/Religion", tools: "One gaming set or instrument", langs: "One of choice", feature: "Inheritance — possess a unique heirloom." },
+  { name: "Knight", source: "PHB var.", skills: "History, Persuasion", tools: "One gaming set", langs: "One of choice", feature: "Retainers — three commoner retainers serve you." },
+  { name: "Knight of the Order", source: "SCAG", skills: "Persuasion + Arcana/History/Nature/Religion", tools: "One gaming set or instrument", langs: "One of choice", feature: "Knightly Regard — order's support and lodging." },
+  { name: "Mercenary Veteran", source: "SCAG", skills: "Athletics, Persuasion", tools: "One gaming set, vehicles (land)", langs: "—", feature: "Mercenary Life — find work and recognize companies." },
+  { name: "Noble", source: "PHB", skills: "History, Persuasion", tools: "One gaming set", langs: "One of choice", feature: "Position of Privilege — welcomed in high society." },
+  { name: "Outlander", source: "PHB", skills: "Athletics, Survival", tools: "One musical instrument", langs: "One of choice", feature: "Wanderer — perfect geographical memory, find food/shelter." },
+  { name: "Pirate", source: "PHB var.", skills: "Athletics, Perception", tools: "Navigator's tools, vehicles (water)", langs: "—", feature: "Bad Reputation — people defer to you in fear." },
+  { name: "Sage", source: "PHB", skills: "Arcana, History", tools: "—", langs: "Two of choice", feature: "Researcher — know where to find information." },
+  { name: "Sailor", source: "PHB", skills: "Athletics, Perception", tools: "Navigator's tools, vehicles (water)", langs: "—", feature: "Ship's Passage — free passage on sailing ships." },
+  { name: "Soldier", source: "PHB", skills: "Athletics, Intimidation", tools: "One gaming set, vehicles (land)", langs: "—", feature: "Military Rank — respect from soldiers, access to bases." },
+  { name: "Spy", source: "PHB var.", skills: "Deception, Stealth", tools: "Gaming set, thieves' tools", langs: "—", feature: "Criminal Contact — reliable underworld contact." },
+  { name: "Urban Bounty Hunter", source: "SCAG", skills: "Two of Deception/Insight/Persuasion/Stealth", tools: "Two of gaming set/instrument/thieves' tools", langs: "—", feature: "Ear to the Ground — extensive city contacts." },
+  { name: "Urchin", source: "PHB", skills: "Sleight of Hand, Stealth", tools: "Disguise kit, thieves' tools", langs: "—", feature: "City Secrets — travel twice as fast in cities." },
+  { name: "Uthgardt Tribe Member", source: "SCAG", skills: "Athletics, Survival", tools: "One artisan's tool or instrument", langs: "One of choice", feature: "Uthgardt Heritage — recognized among the tribes." },
+  { name: "Waterdhavian Noble", source: "SCAG", skills: "History, Persuasion", tools: "One gaming set or instrument", langs: "One of choice", feature: "Kept In Style — 2gp/day expenses covered in Waterdeep." },
+];
+
+const FEATS_DATA = [
+  { name: "Alert", source: "PHB", prereq: null, desc: "+5 initiative. Can't be surprised while conscious. Creatures don't get advantage on you for being unseen." },
+  { name: "Athlete", source: "PHB", prereq: null, desc: "+1 STR or DEX. Stand from prone with 5 ft. Climb at full speed. Running jumps only need 5 ft of running start." },
+  { name: "Actor", source: "PHB", prereq: null, desc: "+1 CHA. Adv. on Deception/Performance for disguise. Mimic speech or sounds." },
+  { name: "Charger", source: "PHB", prereq: null, desc: "After Dash, bonus action melee attack (+5 dmg) or shove (10 ft push)." },
+  { name: "Chef", source: "TCE", prereq: null, desc: "+1 CON or WIS. Cook's utensils proficiency. Short rest food heals +1d8. Treats grant temp HP." },
+  { name: "Crossbow Expert", source: "PHB", prereq: null, desc: "Ignore loading on crossbows. No disadvantage in melee. Bonus action hand crossbow shot after melee attack." },
+  { name: "Crusher", source: "TCE", prereq: null, desc: "+1 STR or CON. Push target 5 ft on bludgeoning hit (1/turn). Crit grants advantage on attacks vs target." },
+  { name: "Defensive Duelist", source: "PHB", prereq: "DEX 13+", desc: "With finesse weapon, use reaction to add prof bonus to AC against one attack." },
+  { name: "Dual Wielder", source: "PHB", prereq: null, desc: "+1 AC dual wielding. Two-weapon fight with non-light weapons. Draw/stow both at once." },
+  { name: "Dungeon Delver", source: "PHB", prereq: null, desc: "Adv. on Perception/Investigation for secret doors. Adv. saves vs traps, resistance to trap damage." },
+  { name: "Durable", source: "PHB", prereq: null, desc: "+1 CON. Hit Die healing minimum equals 2× CON modifier." },
+  { name: "Eldritch Adept", source: "TCE", prereq: "Spellcaster", desc: "Learn one warlock Eldritch Invocation. Can swap at level up." },
+  { name: "Elemental Adept", source: "PHB", prereq: "Spellcaster", desc: "Pick damage type. Spells ignore resistance. Treat 1s as 2s on damage." },
+  { name: "Fey Touched", source: "TCE", prereq: null, desc: "+1 INT/WIS/CHA. Misty Step + one 1st-level divination/enchantment spell. Each free 1/long rest." },
+  { name: "Fighting Initiate", source: "TCE", prereq: "Weapon proficiency", desc: "Learn one Fighting Style." },
+  { name: "Grappler", source: "PHB", prereq: "STR 13+", desc: "Adv. on attacks vs grappled creatures. Restrain grappled with extra check." },
+  { name: "Great Weapon Master", source: "PHB", prereq: null, desc: "Bonus action attack after melee crit/kill. -5 attack for +10 damage with heavy weapons." },
+  { name: "Gunner", source: "TCE", prereq: null, desc: "+1 DEX. Firearm prof. Ignore loading. No disadvantage in melee." },
+  { name: "Healer", source: "PHB", prereq: null, desc: "Stabilize restores 1 HP. Heal 1d6+4+HD with healer's kit, 1/short rest per target." },
+  { name: "Heavily Armored", source: "PHB", prereq: "Medium armor prof", desc: "+1 STR. Heavy armor proficiency." },
+  { name: "Heavy Armor Master", source: "PHB", prereq: "Heavy armor prof", desc: "+1 STR. Nonmagical bludg/pierc/slash damage reduced by 3." },
+  { name: "Inspiring Leader", source: "PHB", prereq: "CHA 13+", desc: "10 min speech: up to 6 creatures get temp HP = level + CHA mod." },
+  { name: "Keen Mind", source: "PHB", prereq: null, desc: "+1 INT. Always know north and time. Recall anything from past month." },
+  { name: "Lightly Armored", source: "PHB", prereq: null, desc: "+1 STR or DEX. Light armor proficiency." },
+  { name: "Linguist", source: "PHB", prereq: null, desc: "+1 INT. Learn 3 languages. Create ciphers (DC 15+INT)." },
+  { name: "Lucky", source: "PHB", prereq: null, desc: "3 luck points/long rest. Roll extra d20 on attack/save/check, or impose disadvantage." },
+  { name: "Mage Slayer", source: "PHB", prereq: null, desc: "Reaction melee attack on caster within 5 ft. Disadv. caster concentration. Adv. vs spells from 5 ft." },
+  { name: "Magic Initiate", source: "PHB", prereq: null, desc: "Pick a class: 2 cantrips and a 1st-level spell. 1st-level spell once/long rest free." },
+  { name: "Martial Adept", source: "PHB", prereq: null, desc: "Learn 2 Battle Master maneuvers. Gain 1 superiority die (d6), short rest." },
+  { name: "Medium Armor Master", source: "PHB", prereq: "Medium armor prof", desc: "No Stealth disadvantage. +3 DEX bonus to AC instead of +2." },
+  { name: "Metamagic Adept", source: "TCE", prereq: "Spellcaster", desc: "Learn 2 Metamagic options. Gain 2 sorcery points (long rest)." },
+  { name: "Mobile", source: "PHB", prereq: null, desc: "+10 ft speed. Dash through difficult terrain. After melee, no OA from that target." },
+  { name: "Moderately Armored", source: "PHB", prereq: "Light armor prof", desc: "+1 STR or DEX. Medium armor + shields proficiency." },
+  { name: "Mounted Combatant", source: "PHB", prereq: null, desc: "Adv. attacks vs smaller unmounted. Redirect attack to self. Mount avoids DEX-save dmg." },
+  { name: "Observant", source: "PHB", prereq: null, desc: "+1 INT or WIS. Read lips. +5 passive Perception and Investigation." },
+  { name: "Piercer", source: "TCE", prereq: null, desc: "+1 STR or DEX. Reroll one piercing damage die per turn. Crit rolls extra piercing die." },
+  { name: "Poisoner", source: "TCE", prereq: null, desc: "Ignore poison resistance. Coat weapons (1d4 + poisoned, DC 14). Poisoner's kit prof." },
+  { name: "Polearm Master", source: "PHB", prereq: null, desc: "Bonus action butt-end attack (1d4). OA when enemy enters reach." },
+  { name: "Resilient", source: "PHB", prereq: null, desc: "+1 to chosen ability. Saving throw proficiency in that ability." },
+  { name: "Ritual Caster", source: "PHB", prereq: "INT/WIS 13+", desc: "Pick a class. Ritual book with 2 rituals. Add more as you find them." },
+  { name: "Savage Attacker", source: "PHB", prereq: null, desc: "Once/turn, reroll melee damage and use higher." },
+  { name: "Sentinel", source: "PHB", prereq: null, desc: "OA reduces target speed to 0. Disengage doesn't avoid OA. Reaction attack when ally hit nearby." },
+  { name: "Shadow Touched", source: "TCE", prereq: null, desc: "+1 INT/WIS/CHA. Invisibility + one 1st-level illusion/necromancy. Each free 1/long rest." },
+  { name: "Sharpshooter", source: "PHB", prereq: null, desc: "Ignore long range disadv. and half/three-quarters cover. -5 attack for +10 dmg on ranged." },
+  { name: "Shield Master", source: "PHB", prereq: null, desc: "Bonus action shield shove. +2 AC vs DEX-save AoE. Reaction to take no damage on save." },
+  { name: "Skill Expert", source: "TCE", prereq: null, desc: "+1 to one ability. New skill proficiency. Expertise in one skill." },
+  { name: "Skilled", source: "PHB", prereq: null, desc: "Gain proficiency in 3 skills or tools (any combination)." },
+  { name: "Skulker", source: "PHB", prereq: "DEX 13+", desc: "Hide when lightly obscured. Ranged miss doesn't reveal you. Dim light no Perception disadv." },
+  { name: "Slasher", source: "TCE", prereq: null, desc: "+1 STR or DEX. Reduce target speed -10 ft on slashing hit. Crit grants disadv. on attacker." },
+  { name: "Spell Sniper", source: "PHB", prereq: "Spellcaster", desc: "Double range of attack-roll spells. Ignore cover. Learn one attack cantrip." },
+  { name: "Squat Nimbleness", source: "XGE", prereq: "Small or Dwarf", desc: "+1 STR or DEX. +5 ft speed. Acrobatics or Athletics prof. Adv. to escape grapple." },
+  { name: "Tavern Brawler", source: "PHB", prereq: null, desc: "+1 STR or CON. Improvised weapon prof. Unarmed d4. Bonus action grapple after unarmed hit." },
+  { name: "Telekinetic", source: "TCE", prereq: null, desc: "+1 INT/WIS/CHA. Mage Hand (invisible) cantrip. Bonus action shove 5 ft (STR save) at 30 ft." },
+  { name: "Telepathic", source: "TCE", prereq: null, desc: "+1 INT/WIS/CHA. Telepathic speech 60 ft. Detect Thoughts free 1/long rest." },
+  { name: "Tough", source: "PHB", prereq: null, desc: "+2 HP per level (retroactive)." },
+  { name: "War Caster", source: "PHB", prereq: "Spellcaster", desc: "Adv. on concentration saves. Cast somatic with hands full. OA can be a spell." },
+  { name: "Weapon Master", source: "PHB", prereq: null, desc: "+1 STR or DEX. Proficiency with four weapons." },
+];
+
+const SPELLS_LIST = [
+  // Cantrips
+  { name: "Acid Splash", level: 0, school: "Conjuration" }, { name: "Blade Ward", level: 0, school: "Abjuration" },
+  { name: "Booming Blade", level: 0, school: "Evocation" }, { name: "Chill Touch", level: 0, school: "Necromancy" },
+  { name: "Dancing Lights", level: 0, school: "Evocation" }, { name: "Druidcraft", level: 0, school: "Transmutation" },
+  { name: "Eldritch Blast", level: 0, school: "Evocation" }, { name: "Fire Bolt", level: 0, school: "Evocation" },
+  { name: "Friends", level: 0, school: "Enchantment" }, { name: "Green-Flame Blade", level: 0, school: "Evocation" },
+  { name: "Guidance", level: 0, school: "Divination" }, { name: "Light", level: 0, school: "Evocation" },
+  { name: "Mage Hand", level: 0, school: "Conjuration" }, { name: "Mending", level: 0, school: "Transmutation" },
+  { name: "Message", level: 0, school: "Transmutation" }, { name: "Minor Illusion", level: 0, school: "Illusion" },
+  { name: "Poison Spray", level: 0, school: "Conjuration" }, { name: "Prestidigitation", level: 0, school: "Transmutation" },
+  { name: "Produce Flame", level: 0, school: "Conjuration" }, { name: "Ray of Frost", level: 0, school: "Evocation" },
+  { name: "Resistance", level: 0, school: "Abjuration" }, { name: "Sacred Flame", level: 0, school: "Evocation" },
+  { name: "Shillelagh", level: 0, school: "Transmutation" }, { name: "Shocking Grasp", level: 0, school: "Evocation" },
+  { name: "Spare the Dying", level: 0, school: "Necromancy" }, { name: "Thaumaturgy", level: 0, school: "Transmutation" },
+  { name: "Thorn Whip", level: 0, school: "Transmutation" }, { name: "Toll the Dead", level: 0, school: "Necromancy" },
+  { name: "True Strike", level: 0, school: "Divination" }, { name: "Vicious Mockery", level: 0, school: "Enchantment" },
+  // Level 1
+  { name: "Absorb Elements", level: 1, school: "Abjuration" }, { name: "Alarm", level: 1, school: "Abjuration" },
+  { name: "Animal Friendship", level: 1, school: "Enchantment" }, { name: "Armor of Agathys", level: 1, school: "Abjuration" },
+  { name: "Bane", level: 1, school: "Enchantment" }, { name: "Bless", level: 1, school: "Enchantment" },
+  { name: "Burning Hands", level: 1, school: "Evocation" }, { name: "Charm Person", level: 1, school: "Enchantment" },
+  { name: "Color Spray", level: 1, school: "Illusion" }, { name: "Command", level: 1, school: "Enchantment" },
+  { name: "Comprehend Languages", level: 1, school: "Divination" }, { name: "Create or Destroy Water", level: 1, school: "Transmutation" },
+  { name: "Cure Wounds", level: 1, school: "Evocation" }, { name: "Detect Evil and Good", level: 1, school: "Divination" },
+  { name: "Detect Magic", level: 1, school: "Divination" }, { name: "Detect Poison and Disease", level: 1, school: "Divination" },
+  { name: "Disguise Self", level: 1, school: "Illusion" }, { name: "Dissonant Whispers", level: 1, school: "Enchantment" },
+  { name: "Divine Favor", level: 1, school: "Evocation" }, { name: "Entangle", level: 1, school: "Conjuration" },
+  { name: "Expeditious Retreat", level: 1, school: "Transmutation" }, { name: "Faerie Fire", level: 1, school: "Evocation" },
+  { name: "False Life", level: 1, school: "Necromancy" }, { name: "Feather Fall", level: 1, school: "Transmutation" },
+  { name: "Find Familiar", level: 1, school: "Conjuration" }, { name: "Fog Cloud", level: 1, school: "Conjuration" },
+  { name: "Goodberry", level: 1, school: "Transmutation" }, { name: "Grease", level: 1, school: "Conjuration" },
+  { name: "Guiding Bolt", level: 1, school: "Evocation" }, { name: "Healing Word", level: 1, school: "Evocation" },
+  { name: "Hellish Rebuke", level: 1, school: "Evocation" }, { name: "Heroism", level: 1, school: "Enchantment" },
+  { name: "Hex", level: 1, school: "Enchantment" }, { name: "Hunter's Mark", level: 1, school: "Divination" },
+  { name: "Identify", level: 1, school: "Divination" }, { name: "Inflict Wounds", level: 1, school: "Necromancy" },
+  { name: "Jump", level: 1, school: "Transmutation" }, { name: "Longstrider", level: 1, school: "Transmutation" },
+  { name: "Mage Armor", level: 1, school: "Abjuration" }, { name: "Magic Missile", level: 1, school: "Evocation" },
+  { name: "Protection from Evil and Good", level: 1, school: "Abjuration" }, { name: "Sanctuary", level: 1, school: "Abjuration" },
+  { name: "Shield", level: 1, school: "Abjuration" }, { name: "Shield of Faith", level: 1, school: "Abjuration" },
+  { name: "Silent Image", level: 1, school: "Illusion" }, { name: "Sleep", level: 1, school: "Enchantment" },
+  { name: "Speak with Animals", level: 1, school: "Divination" }, { name: "Tasha's Hideous Laughter", level: 1, school: "Enchantment" },
+  { name: "Thunderwave", level: 1, school: "Evocation" }, { name: "Witch Bolt", level: 1, school: "Evocation" },
+  // Level 2
+  { name: "Aid", level: 2, school: "Abjuration" }, { name: "Alter Self", level: 2, school: "Transmutation" },
+  { name: "Arcane Lock", level: 2, school: "Abjuration" }, { name: "Augury", level: 2, school: "Divination" },
+  { name: "Barkskin", level: 2, school: "Transmutation" }, { name: "Blindness/Deafness", level: 2, school: "Necromancy" },
+  { name: "Blur", level: 2, school: "Illusion" }, { name: "Branding Smite", level: 2, school: "Evocation" },
+  { name: "Calm Emotions", level: 2, school: "Enchantment" }, { name: "Cloud of Daggers", level: 2, school: "Conjuration" },
+  { name: "Continual Flame", level: 2, school: "Evocation" }, { name: "Crown of Madness", level: 2, school: "Enchantment" },
+  { name: "Darkness", level: 2, school: "Evocation" }, { name: "Darkvision", level: 2, school: "Transmutation" },
+  { name: "Detect Thoughts", level: 2, school: "Divination" }, { name: "Enhance Ability", level: 2, school: "Transmutation" },
+  { name: "Enlarge/Reduce", level: 2, school: "Transmutation" }, { name: "Find Steed", level: 2, school: "Conjuration" },
+  { name: "Flame Blade", level: 2, school: "Evocation" }, { name: "Flaming Sphere", level: 2, school: "Conjuration" },
+  { name: "Gust of Wind", level: 2, school: "Evocation" }, { name: "Heat Metal", level: 2, school: "Transmutation" },
+  { name: "Hold Person", level: 2, school: "Enchantment" }, { name: "Invisibility", level: 2, school: "Illusion" },
+  { name: "Knock", level: 2, school: "Transmutation" }, { name: "Lesser Restoration", level: 2, school: "Abjuration" },
+  { name: "Levitate", level: 2, school: "Transmutation" }, { name: "Magic Weapon", level: 2, school: "Transmutation" },
+  { name: "Mirror Image", level: 2, school: "Illusion" }, { name: "Misty Step", level: 2, school: "Conjuration" },
+  { name: "Moonbeam", level: 2, school: "Evocation" }, { name: "Pass without Trace", level: 2, school: "Abjuration" },
+  { name: "Phantasmal Force", level: 2, school: "Illusion" }, { name: "Prayer of Healing", level: 2, school: "Evocation" },
+  { name: "Ray of Enfeeblement", level: 2, school: "Necromancy" }, { name: "Scorching Ray", level: 2, school: "Evocation" },
+  { name: "See Invisibility", level: 2, school: "Divination" }, { name: "Shatter", level: 2, school: "Evocation" },
+  { name: "Silence", level: 2, school: "Illusion" }, { name: "Spider Climb", level: 2, school: "Transmutation" },
+  { name: "Spike Growth", level: 2, school: "Transmutation" }, { name: "Spiritual Weapon", level: 2, school: "Evocation" },
+  { name: "Suggestion", level: 2, school: "Enchantment" }, { name: "Web", level: 2, school: "Conjuration" },
+  { name: "Zone of Truth", level: 2, school: "Enchantment" },
+  // Level 3
+  { name: "Animate Dead", level: 3, school: "Necromancy" }, { name: "Bestow Curse", level: 3, school: "Necromancy" },
+  { name: "Blink", level: 3, school: "Transmutation" }, { name: "Call Lightning", level: 3, school: "Conjuration" },
+  { name: "Clairvoyance", level: 3, school: "Divination" }, { name: "Conjure Animals", level: 3, school: "Conjuration" },
+  { name: "Counterspell", level: 3, school: "Abjuration" }, { name: "Create Food and Water", level: 3, school: "Conjuration" },
+  { name: "Daylight", level: 3, school: "Evocation" }, { name: "Dispel Magic", level: 3, school: "Abjuration" },
+  { name: "Elemental Weapon", level: 3, school: "Transmutation" }, { name: "Fear", level: 3, school: "Illusion" },
+  { name: "Fireball", level: 3, school: "Evocation" }, { name: "Fly", level: 3, school: "Transmutation" },
+  { name: "Gaseous Form", level: 3, school: "Transmutation" }, { name: "Glyph of Warding", level: 3, school: "Abjuration" },
+  { name: "Haste", level: 3, school: "Transmutation" }, { name: "Hunger of Hadar", level: 3, school: "Conjuration" },
+  { name: "Hypnotic Pattern", level: 3, school: "Illusion" }, { name: "Lightning Bolt", level: 3, school: "Evocation" },
+  { name: "Magic Circle", level: 3, school: "Abjuration" }, { name: "Major Image", level: 3, school: "Illusion" },
+  { name: "Mass Healing Word", level: 3, school: "Evocation" }, { name: "Plant Growth", level: 3, school: "Transmutation" },
+  { name: "Protection from Energy", level: 3, school: "Abjuration" }, { name: "Remove Curse", level: 3, school: "Abjuration" },
+  { name: "Revivify", level: 3, school: "Necromancy" }, { name: "Sending", level: 3, school: "Evocation" },
+  { name: "Sleet Storm", level: 3, school: "Conjuration" }, { name: "Slow", level: 3, school: "Transmutation" },
+  { name: "Speak with Dead", level: 3, school: "Necromancy" }, { name: "Spirit Guardians", level: 3, school: "Conjuration" },
+  { name: "Stinking Cloud", level: 3, school: "Conjuration" }, { name: "Tongues", level: 3, school: "Divination" },
+  { name: "Vampiric Touch", level: 3, school: "Necromancy" }, { name: "Water Breathing", level: 3, school: "Transmutation" },
+  // Level 4-5
+  { name: "Banishment", level: 4, school: "Abjuration" }, { name: "Black Tentacles", level: 4, school: "Conjuration" },
+  { name: "Blight", level: 4, school: "Necromancy" }, { name: "Confusion", level: 4, school: "Enchantment" },
+  { name: "Death Ward", level: 4, school: "Abjuration" }, { name: "Dimension Door", level: 4, school: "Conjuration" },
+  { name: "Divination", level: 4, school: "Divination" }, { name: "Fabricate", level: 4, school: "Transmutation" },
+  { name: "Freedom of Movement", level: 4, school: "Abjuration" }, { name: "Greater Invisibility", level: 4, school: "Illusion" },
+  { name: "Guardian of Faith", level: 4, school: "Conjuration" }, { name: "Ice Storm", level: 4, school: "Evocation" },
+  { name: "Locate Creature", level: 4, school: "Divination" }, { name: "Phantasmal Killer", level: 4, school: "Illusion" },
+  { name: "Polymorph", level: 4, school: "Transmutation" }, { name: "Stone Shape", level: 4, school: "Transmutation" },
+  { name: "Stoneskin", level: 4, school: "Abjuration" }, { name: "Wall of Fire", level: 4, school: "Evocation" },
+  { name: "Animate Objects", level: 5, school: "Transmutation" }, { name: "Cloudkill", level: 5, school: "Conjuration" },
+  { name: "Cone of Cold", level: 5, school: "Evocation" }, { name: "Conjure Elemental", level: 5, school: "Conjuration" },
+  { name: "Dispel Evil and Good", level: 5, school: "Abjuration" }, { name: "Dominate Person", level: 5, school: "Enchantment" },
+  { name: "Flame Strike", level: 5, school: "Evocation" }, { name: "Geas", level: 5, school: "Enchantment" },
+  { name: "Greater Restoration", level: 5, school: "Abjuration" }, { name: "Hallow", level: 5, school: "Evocation" },
+  { name: "Hold Monster", level: 5, school: "Enchantment" }, { name: "Legend Lore", level: 5, school: "Divination" },
+  { name: "Mass Cure Wounds", level: 5, school: "Evocation" }, { name: "Passwall", level: 5, school: "Transmutation" },
+  { name: "Raise Dead", level: 5, school: "Necromancy" }, { name: "Scrying", level: 5, school: "Divination" },
+  { name: "Seeming", level: 5, school: "Illusion" }, { name: "Telekinesis", level: 5, school: "Transmutation" },
+  { name: "Teleportation Circle", level: 5, school: "Conjuration" }, { name: "Wall of Force", level: 5, school: "Evocation" },
+  { name: "Wall of Stone", level: 5, school: "Evocation" },
+  // Level 6-9 (key spells)
+  { name: "Chain Lightning", level: 6, school: "Evocation" }, { name: "Disintegrate", level: 6, school: "Transmutation" },
+  { name: "Globe of Invulnerability", level: 6, school: "Abjuration" }, { name: "Harm", level: 6, school: "Necromancy" },
+  { name: "Heal", level: 6, school: "Evocation" }, { name: "Heroes' Feast", level: 6, school: "Conjuration" },
+  { name: "Mass Suggestion", level: 6, school: "Enchantment" }, { name: "Sunbeam", level: 6, school: "Evocation" },
+  { name: "True Seeing", level: 6, school: "Divination" }, { name: "Wall of Ice", level: 6, school: "Evocation" },
+  { name: "Delayed Blast Fireball", level: 7, school: "Evocation" }, { name: "Etherealness", level: 7, school: "Transmutation" },
+  { name: "Finger of Death", level: 7, school: "Necromancy" }, { name: "Fire Storm", level: 7, school: "Evocation" },
+  { name: "Forcecage", level: 7, school: "Evocation" }, { name: "Plane Shift", level: 7, school: "Conjuration" },
+  { name: "Prismatic Spray", level: 7, school: "Evocation" }, { name: "Regenerate", level: 7, school: "Transmutation" },
+  { name: "Resurrection", level: 7, school: "Necromancy" }, { name: "Reverse Gravity", level: 7, school: "Transmutation" },
+  { name: "Teleport", level: 7, school: "Conjuration" }, { name: "Antimagic Field", level: 8, school: "Abjuration" },
+  { name: "Dominate Monster", level: 8, school: "Enchantment" }, { name: "Earthquake", level: 8, school: "Evocation" },
+  { name: "Feeblemind", level: 8, school: "Enchantment" }, { name: "Holy Aura", level: 8, school: "Abjuration" },
+  { name: "Power Word Stun", level: 8, school: "Enchantment" }, { name: "Sunburst", level: 8, school: "Evocation" },
+  { name: "Gate", level: 9, school: "Conjuration" }, { name: "Mass Heal", level: 9, school: "Evocation" },
+  { name: "Meteor Swarm", level: 9, school: "Evocation" }, { name: "Power Word Kill", level: 9, school: "Enchantment" },
+  { name: "Time Stop", level: 9, school: "Transmutation" }, { name: "True Polymorph", level: 9, school: "Transmutation" },
+  { name: "True Resurrection", level: 9, school: "Necromancy" }, { name: "Wish", level: 9, school: "Conjuration" },
+];
+
+const ALIGNMENTS = ["Lawful Good","Neutral Good","Chaotic Good","Lawful Neutral","True Neutral","Chaotic Neutral","Lawful Evil","Neutral Evil","Chaotic Evil"];
+const ABILITY_NAMES = ["STR","DEX","CON","INT","WIS","CHA"];
+const ABILITY_FULL = { STR:"Strength", DEX:"Dexterity", CON:"Constitution", INT:"Intelligence", WIS:"Wisdom", CHA:"Charisma" };
+const SKILLS = [
+  { name:"Acrobatics", ability:"DEX" }, { name:"Animal Handling", ability:"WIS" },
+  { name:"Arcana", ability:"INT" }, { name:"Athletics", ability:"STR" },
+  { name:"Deception", ability:"CHA" }, { name:"History", ability:"INT" },
+  { name:"Insight", ability:"WIS" }, { name:"Intimidation", ability:"CHA" },
+  { name:"Investigation", ability:"INT" }, { name:"Medicine", ability:"WIS" },
+  { name:"Nature", ability:"INT" }, { name:"Perception", ability:"WIS" },
+  { name:"Performance", ability:"CHA" }, { name:"Persuasion", ability:"CHA" },
+  { name:"Religion", ability:"INT" }, { name:"Sleight of Hand", ability:"DEX" },
+  { name:"Stealth", ability:"DEX" }, { name:"Survival", ability:"WIS" },
+];
+const CONDITIONS = ["Blinded","Charmed","Deafened","Frightened","Grappled","Incapacitated","Invisible","Paralyzed","Petrified","Poisoned","Prone","Restrained","Stunned","Unconscious","Exhaustion"];
+
+const TABS = [
+  { id:"hero", icon:Icon.Scroll, label:"Hero" },
+  { id:"stats", icon:Icon.Sword, label:"Stats" },
+  { id:"skills", icon:Icon.Target, label:"Skills" },
+  { id:"combat", icon:Icon.Shield, label:"Combat" },
+  { id:"features", icon:Icon.Star, label:"Features" },
+  { id:"gear", icon:Icon.Pouch, label:"Gear" },
+  { id:"spells", icon:Icon.Flame, label:"Spells" },
+];
+
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+const defaultChar = (id) => ({
+  id: id || newId(), createdAt: Date.now(),
+  name:"", race:"", subrace:"", className:"", subclass:"", level:1,
+  background:"", alignment:"", experience:0,
+  abilities:{ STR:10, DEX:10, CON:10, INT:10, WIS:10, CHA:10 },
+  savingThrows:{ STR:false, DEX:false, CON:false, INT:false, WIS:false, CHA:false },
+  skills: Object.fromEntries(SKILLS.map(s => [s.name, { proficient:false, expertise:false }])),
+  hp:{ max:10, current:10, temp:0 },
+  ac:10, speed:30,
+  deathSaves:{ successes:0, failures:0 },
+  features:[], equipment:[], feats:[],
+  currency:{ cp:0, sp:0, ep:0, gp:0, pp:0 },
+  notes:"", traits:"", ideals:"", bonds:"", flaws:"",
+  spellcastingAbility:"", spellSaveDC:0, spellAttackBonus:"",
+  spellSlots:{ 1:{max:0,used:0}, 2:{max:0,used:0}, 3:{max:0,used:0}, 4:{max:0,used:0}, 5:{max:0,used:0}, 6:{max:0,used:0}, 7:{max:0,used:0}, 8:{max:0,used:0}, 9:{max:0,used:0} },
+  spells:[], conditions:[],
+});
+
+const modCalc = (s) => Math.floor(((Number(s)||10) - 10) / 2);
+const modStr = (s) => { const m = modCalc(s); return m >= 0 ? `+${m}` : `${m}`; };
+const profBonus = (lvl) => Math.ceil((Number(lvl)||1) / 4) + 1;
+
+const STORAGE_KEY = "grimoire-roster-v3";
+const LEGACY_KEYS = ["grimoire-roster-v2", "grimoire-char-v1"];
+
+function loadRoster() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+    // Migrate v2 roster
+    const v2 = localStorage.getItem("grimoire-roster-v2");
+    if (v2) {
+      const data = JSON.parse(v2);
+      const migrated = { characters: (data.characters || []).map(c => ({ ...defaultChar(), ...c, feats: c.feats || [] })) };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+      return migrated;
+    }
+    // Migrate v1 single char
+    const v1 = localStorage.getItem("grimoire-char-v1");
+    if (v1) {
+      const oldChar = JSON.parse(v1);
+      const migrated = { ...defaultChar(), ...oldChar, id: newId(), createdAt: Date.now(), feats: [] };
+      const roster = { characters: [migrated] };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(roster));
+      return roster;
+    }
+  } catch (e) { console.error("Load failed", e); }
+  return { characters: [] };
+}
+
+function saveRoster(roster) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(roster)); }
+  catch (e) { console.error("Save failed", e); }
+}
+
+/* NumberInput: defers commit until blur to allow full clearing */
+function NumberInput({ value, onChange, min, max, defaultValue = 0, ...props }) {
+  const [text, setText] = useState(String(value ?? ""));
+  const focusedRef = useRef(false);
+  useEffect(() => { if (!focusedRef.current) setText(String(value ?? "")); }, [value]);
+  const commit = (raw) => {
+    if (raw === "" || raw === "-") {
+      const fb = min !== undefined ? min : defaultValue;
+      onChange(fb); setText(String(fb)); return;
+    }
+    let n = Number(raw);
+    if (!Number.isFinite(n)) { onChange(defaultValue); setText(String(defaultValue)); return; }
+    if (min !== undefined) n = Math.max(min, n);
+    if (max !== undefined) n = Math.min(max, n);
+    onChange(n); setText(String(n));
+  };
+  return (
+    <input {...props} type="text" inputMode="numeric" pattern="-?[0-9]*" value={text}
+      onFocus={(e) => { focusedRef.current = true; if (e.target.select) e.target.select(); }}
+      onChange={(e) => { const v = e.target.value; if (v === "" || v === "-" || /^-?\d*$/.test(v)) setText(v); }}
+      onBlur={() => { focusedRef.current = false; commit(text); }} />
+  );
+}
+
+/* Searchable dropdown (Combobox) */
+function Combobox({ value, onChange, options, placeholder = "Search or type...", allowCustom = true, renderInfo }) {
+  const [text, setText] = useState(value || "");
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+  useEffect(() => { setText(value || ""); }, [value]);
+  useEffect(() => {
+    const onClick = (e) => { if (wrapRef.current && !wrapRef.current.contains(e.target)) setOpen(false); };
+    document.addEventListener("mousedown", onClick);
+    document.addEventListener("touchstart", onClick);
+    return () => { document.removeEventListener("mousedown", onClick); document.removeEventListener("touchstart", onClick); };
+  }, []);
+  const filtered = useMemo(() => {
+    const q = (text || "").toLowerCase().trim();
+    if (!q) return options;
+    return options.filter(o => o.name.toLowerCase().includes(q));
+  }, [text, options]);
+  const matchedOption = options.find(o => o.name === value);
+  const showCustom = allowCustom && text.trim() && !options.some(o => o.name.toLowerCase() === text.toLowerCase());
+  const select = (name) => { onChange(name); setText(name); setOpen(false); };
+  return (
+    <div className="combobox" ref={wrapRef}>
+      <input className="field-input" value={text} placeholder={placeholder}
+        onFocus={() => setOpen(true)}
+        onChange={(e) => { setText(e.target.value); setOpen(true); }}
+        onBlur={() => { if (allowCustom && text !== value) { setTimeout(() => { onChange(text); }, 150); } }}
+      />
+      {open && (
+        <div className="combo-dropdown">
+          {filtered.length === 0 && !showCustom && <div className="combo-empty">No matches</div>}
+          {filtered.map(o => (
+            <div key={o.name} className="combo-option" onMouseDown={(e) => { e.preventDefault(); select(o.name); }}>
+              {o.name}{o.source && <span className="combo-source">({o.source})</span>}
+            </div>
+          ))}
+          {showCustom && (
+            <div className="combo-option custom" onMouseDown={(e) => { e.preventDefault(); select(text.trim()); }}>
+              Use custom: "{text.trim()}"
+            </div>
+          )}
+        </div>
+      )}
+      {renderInfo && matchedOption && renderInfo(matchedOption)}
+    </div>
+  );
+}
+
+
+/* ─── MODALS (all support edit mode via 'initial' prop) ─── */
+
+function FeatureModal({ initial, onSave, onDelete, onClose }) {
+  const isEdit = !!initial;
+  const [name, setName] = useState(initial?.name || "");
+  const [source, setSource] = useState(initial?.source || "");
+  const [desc, setDesc] = useState(initial?.description || "");
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()}>
+        <div className="modal-title">{isEdit ? "Edit Feature" : "Add Feature"}</div>
+        <div className="field-group"><label className="field-label">Name</label><input className="field-input" value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Dark Vision" /></div>
+        <div className="field-group"><label className="field-label">Source</label><input className="field-input" value={source} onChange={e => setSource(e.target.value)} placeholder="e.g. Racial, Class Lvl 3" /></div>
+        <div className="field-group"><label className="field-label">Description</label><textarea className="field-textarea" value={desc} onChange={e => setDesc(e.target.value)} /></div>
+        <div className="modal-actions">
+          {isEdit && <button className="btn danger" onClick={() => { onDelete(initial.id); onClose(); }}>Delete</button>}
+          <button className="btn" onClick={onClose}>Cancel</button>
+          <button className="btn primary" onClick={() => { if (name.trim()) { onSave({ id: initial?.id || newId(), name, source, description: desc }); onClose(); } }}>Save</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FeatModal({ initial, onSave, onDelete, onClose }) {
+  const isEdit = !!initial;
+  const [name, setName] = useState(initial?.name || "");
+  const [desc, setDesc] = useState(initial?.description || "");
+  const [source, setSource] = useState(initial?.source || "");
+  const [prereq, setPrereq] = useState(initial?.prereq || "");
+  const featOpts = FEATS_DATA;
+  const handlePick = (n) => {
+    setName(n);
+    const found = FEATS_DATA.find(f => f.name === n);
+    if (found) { setDesc(found.desc); setSource(found.source); setPrereq(found.prereq || ""); }
+  };
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()}>
+        <div className="modal-title">{isEdit ? "Edit Feat" : "Add Feat"}</div>
+        <div className="field-group"><label className="field-label">Feat</label>
+          <Combobox value={name} onChange={handlePick} options={featOpts} placeholder="Search feats..." />
+        </div>
+        <div className="row">
+          <div className="field-group"><label className="field-label">Source</label><input className="field-input" value={source} onChange={e => setSource(e.target.value)} /></div>
+          <div className="field-group"><label className="field-label">Prerequisite</label><input className="field-input" value={prereq} onChange={e => setPrereq(e.target.value)} placeholder="None" /></div>
+        </div>
+        <div className="field-group"><label className="field-label">Description</label><textarea className="field-textarea" value={desc} onChange={e => setDesc(e.target.value)} style={{minHeight: 120}} /></div>
+        <div className="modal-actions">
+          {isEdit && <button className="btn danger" onClick={() => { onDelete(initial.id); onClose(); }}>Delete</button>}
+          <button className="btn" onClick={onClose}>Cancel</button>
+          <button className="btn primary" onClick={() => { if (name.trim()) { onSave({ id: initial?.id || newId(), name, source, prereq, description: desc }); onClose(); } }}>Save</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EquipmentModal({ initial, onSave, onDelete, onClose }) {
+  const isEdit = !!initial;
+  const [name, setName] = useState(initial?.name || "");
+  const [qty, setQty] = useState(initial?.quantity ?? 1);
+  const [note, setNote] = useState(initial?.note || "");
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()}>
+        <div className="modal-title">{isEdit ? "Edit Equipment" : "Add Equipment"}</div>
+        <div className="field-group"><label className="field-label">Item Name</label><input className="field-input" value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Longsword" /></div>
+        <div className="row">
+          <div className="field-group"><label className="field-label">Quantity</label><NumberInput className="field-input" value={qty} onChange={setQty} min={1} /></div>
+          <div className="field-group"><label className="field-label">Notes</label><input className="field-input" value={note} onChange={e => setNote(e.target.value)} placeholder="1d8 slashing" /></div>
+        </div>
+        <div className="modal-actions">
+          {isEdit && <button className="btn danger" onClick={() => { onDelete(initial.id); onClose(); }}>Delete</button>}
+          <button className="btn" onClick={onClose}>Cancel</button>
+          <button className="btn primary" onClick={() => { if (name.trim()) { onSave({ id: initial?.id || newId(), name, quantity: qty, note }); onClose(); } }}>Save</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SpellModal({ initial, onSave, onDelete, onClose }) {
+  const isEdit = !!initial;
+  const [name, setName] = useState(initial?.name || "");
+  const [level, setLevel] = useState(initial?.level ?? 0);
+  const [school, setSchool] = useState(initial?.school || "");
+  const [castTime, setCastTime] = useState(initial?.castingTime || "1 action");
+  const [range, setRange] = useState(initial?.range || "");
+  const [components, setComponents] = useState(initial?.components || "");
+  const [duration, setDuration] = useState(initial?.duration || "");
+  const [desc, setDesc] = useState(initial?.description || "");
+  const handlePick = (n) => {
+    setName(n);
+    const found = SPELLS_LIST.find(s => s.name === n);
+    if (found) { setLevel(found.level); setSchool(found.school); }
+  };
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()}>
+        <div className="modal-title">{isEdit ? "Edit Spell" : "Add Spell"}</div>
+        <div className="field-group"><label className="field-label">Spell Name</label>
+          <Combobox value={name} onChange={handlePick} options={SPELLS_LIST} placeholder="Search spells..." />
+        </div>
+        <div className="row">
+          <div className="field-group"><label className="field-label">Level</label>
+            <select className="field-select" value={level} onChange={e => setLevel(Number(e.target.value))}>
+              <option value={0}>Cantrip</option>{[1,2,3,4,5,6,7,8,9].map(l => <option key={l} value={l}>{l}</option>)}
+            </select></div>
+          <div className="field-group"><label className="field-label">School</label><input className="field-input" value={school} onChange={e => setSchool(e.target.value)} placeholder="Evocation" /></div>
+        </div>
+        <div className="row">
+          <div className="field-group"><label className="field-label">Cast Time</label><input className="field-input" value={castTime} onChange={e => setCastTime(e.target.value)} /></div>
+          <div className="field-group"><label className="field-label">Range</label><input className="field-input" value={range} onChange={e => setRange(e.target.value)} /></div>
+        </div>
+        <div className="row">
+          <div className="field-group"><label className="field-label">Components</label><input className="field-input" value={components} onChange={e => setComponents(e.target.value)} placeholder="V, S, M" /></div>
+          <div className="field-group"><label className="field-label">Duration</label><input className="field-input" value={duration} onChange={e => setDuration(e.target.value)} /></div>
+        </div>
+        <div className="field-group"><label className="field-label">Description</label><textarea className="field-textarea" value={desc} onChange={e => setDesc(e.target.value)} /></div>
+        <div className="modal-actions">
+          {isEdit && <button className="btn danger" onClick={() => { onDelete(initial.id); onClose(); }}>Delete</button>}
+          <button className="btn" onClick={onClose}>Cancel</button>
+          <button className="btn primary" onClick={() => { if (name.trim()) { onSave({ id: initial?.id || newId(), name, level, school, castingTime: castTime, range, components, duration, description: desc }); onClose(); } }}>Save</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ConfirmModal({ title, body, confirmLabel = "Confirm", danger = false, onConfirm, onClose }) {
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 380 }}>
+        <div className="modal-title">{title}</div>
+        <div className="modal-text">{body}</div>
+        <div className="modal-actions">
+          <button className="btn" onClick={onClose}>Cancel</button>
+          <button className={`btn ${danger ? "danger" : "primary"}`} onClick={() => { onConfirm(); onClose(); }}>{confirmLabel}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function RenameModal({ initial, onSave, onClose }) {
+  const [val, setVal] = useState(initial);
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 380 }}>
+        <div className="modal-title">Rename Character</div>
+        <input className="field-input" value={val} onChange={e => setVal(e.target.value)} autoFocus />
+        <div className="modal-actions">
+          <button className="btn" onClick={onClose}>Cancel</button>
+          <button className="btn primary" onClick={() => { onSave(val); onClose(); }}>Save</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TAB PANELS
+   ═══════════════════════════════════════════════════════════ */
+
+function HeroTab({ c, set }) {
+  const raceData = RACES_DATA.find(r => r.name === c.race);
+  const classData = CLASSES_DATA.find(cl => cl.name === c.className);
+  const bgData = BACKGROUNDS_DATA.find(b => b.name === c.background);
+
+  return (<>
+    <div className="section-title first">Identity</div>
+    <div className="card">
+      <div className="field-group">
+        <label className="field-label">Character Name</label>
+        <input className="field-input" value={c.name} onChange={e => set("name", e.target.value)} placeholder="Enter name"
+          style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 20, textAlign: "center", letterSpacing: "1px" }} />
+      </div>
+      <div className="field-group">
+        <label className="field-label">Race</label>
+        <Combobox value={c.race} onChange={v => { set("race", v); set("subrace", ""); }} options={RACES_DATA} placeholder="Search races..." />
+        {raceData && (
+          <div className="info-pane">
+            <strong>{raceData.name}</strong>
+            <div className="info-row"><span><span className="label">ASI</span>{raceData.asi}</span><span><span className="label">Speed</span>{raceData.speed}</span><span><span className="label">Size</span>{raceData.size}</span></div>
+            <div>{raceData.traits}</div>
+          </div>
+        )}
+      </div>
+      {raceData?.subraces && (
+        <div className="field-group">
+          <label className="field-label">{raceData.subraceLabel || "Subrace"}</label>
+          <Combobox value={c.subrace} onChange={v => set("subrace", v)} options={raceData.subraces} placeholder="Select..." />
+          {c.subrace && raceData.subraces.find(s => s.name === c.subrace) && (
+            <div className="info-pane">{raceData.subraces.find(s => s.name === c.subrace).desc}</div>
+          )}
+        </div>
+      )}
+      {!raceData?.subraces && raceData && (
+        <div className="field-group"><label className="field-label">Subrace / Variant</label>
+          <input className="field-input" value={c.subrace} onChange={e => set("subrace", e.target.value)} placeholder="Optional" /></div>
+      )}
+      <div className="row">
+        <div className="field-group" style={{ flex: 2 }}>
+          <label className="field-label">Class</label>
+          <Combobox value={c.className} onChange={v => { set("className", v); set("subclass", ""); }} options={CLASSES_DATA} placeholder="Search classes..." />
+        </div>
+        <div className="field-group" style={{ flex: 1 }}>
+          <label className="field-label">Level</label>
+          <NumberInput className="field-input" value={c.level} onChange={v => set("level", v)} min={1} max={20} defaultValue={1} />
+        </div>
+      </div>
+      {classData && (
+        <div className="info-pane">
+          <strong>{classData.name}</strong>
+          <div className="info-row"><span><span className="label">HD</span>d{classData.hd}</span><span><span className="label">Saves</span>{classData.saves}</span><span><span className="label">Primary</span>{classData.primary}</span></div>
+          <div style={{fontSize:13, marginTop:4}}><span style={{color:"var(--gold-dim)", fontFamily:"var(--font-display)", fontSize:10, letterSpacing:1.5, textTransform:"uppercase", marginRight:4}}>Armor</span>{classData.armor}</div>
+          <div style={{fontSize:13, marginTop:2}}><span style={{color:"var(--gold-dim)", fontFamily:"var(--font-display)", fontSize:10, letterSpacing:1.5, textTransform:"uppercase", marginRight:4}}>Weapons</span>{classData.weapons}</div>
+        </div>
+      )}
+      {classData?.subclasses && c.level >= classData.subclassLevel && (
+        <div className="field-group">
+          <label className="field-label">{classData.subclassLabel}</label>
+          <Combobox value={c.subclass} onChange={v => set("subclass", v)} options={classData.subclasses} placeholder={`Choose at level ${classData.subclassLevel}`} />
+        </div>
+      )}
+      {classData?.subclasses && c.level < classData.subclassLevel && (
+        <div className="field-group">
+          <label className="field-label">{classData.subclassLabel}</label>
+          <div className="inline-note" style={{ textAlign: "left" }}>Available at level {classData.subclassLevel}</div>
+        </div>
+      )}
+      <div className="row">
+        <div className="field-group">
+          <label className="field-label">Background</label>
+          <Combobox value={c.background} onChange={v => set("background", v)} options={BACKGROUNDS_DATA} placeholder="Search..." />
+        </div>
+        <div className="field-group"><label className="field-label">Alignment</label>
+          <select className="field-select" value={c.alignment} onChange={e => set("alignment", e.target.value)}>
+            <option value="">Select...</option>{ALIGNMENTS.map(a => <option key={a}>{a}</option>)}
+          </select></div>
+      </div>
+      {bgData && (
+        <div className="info-pane">
+          <strong>{bgData.name}</strong>
+          <div className="info-row"><span><span className="label">Skills</span>{bgData.skills}</span></div>
+          <div className="info-row"><span><span className="label">Tools</span>{bgData.tools}</span><span><span className="label">Langs</span>{bgData.langs}</span></div>
+          <div style={{ marginTop: 4, fontSize: 13 }}>{bgData.feature}</div>
+        </div>
+      )}
+      <div className="field-group"><label className="field-label">Experience Points</label>
+        <NumberInput className="field-input" value={c.experience} onChange={v => set("experience", v)} min={0} defaultValue={0} />
+      </div>
+    </div>
+    <div className="section-title">Personality</div>
+    <div className="card">
+      <div className="field-group"><label className="field-label">Personality Traits</label><textarea className="field-textarea" value={c.traits} onChange={e => set("traits", e.target.value)} placeholder="How does your character behave?" /></div>
+      <div className="field-group"><label className="field-label">Ideals</label><textarea className="field-textarea" value={c.ideals} onChange={e => set("ideals", e.target.value)} /></div>
+      <div className="field-group"><label className="field-label">Bonds</label><textarea className="field-textarea" value={c.bonds} onChange={e => set("bonds", e.target.value)} /></div>
+      <div className="field-group"><label className="field-label">Flaws</label><textarea className="field-textarea" value={c.flaws} onChange={e => set("flaws", e.target.value)} /></div>
+    </div>
+    <div className="section-title">Notes</div>
+    <div className="card">
+      <textarea className="field-textarea" value={c.notes} onChange={e => set("notes", e.target.value)} placeholder="Backstory, session notes, anything..." style={{ minHeight: 120 }} />
+    </div>
+  </>);
+}
+
+function StatsTab({ c, set }) {
+  const pb = profBonus(c.level);
+  return (<>
+    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", marginBottom: 16, gap: 16 }}>
+      <div style={{flex:1, height:1, background:"linear-gradient(to right, transparent, var(--gold-dim), transparent)", maxWidth:120}}/>
+      <div className="prof-bonus-badge">Proficiency +{pb}</div>
+      <div style={{flex:1, height:1, background:"linear-gradient(to right, transparent, var(--gold-dim), transparent)", maxWidth:120}}/>
+    </div>
+    <div className="ability-grid">
+      {ABILITY_NAMES.map(ab => (
+        <div className="ability-card" key={ab}>
+          <div className="ability-name">{ab}</div>
+          <div className="ability-mod">{modStr(c.abilities[ab])}</div>
+          <NumberInput className="ability-score-input" value={c.abilities[ab]} onChange={v => set("abilities", { ...c.abilities, [ab]: v })} min={1} max={30} defaultValue={10} />
+        </div>
+      ))}
+    </div>
+    <div className="divider" />
+    <div className="section-title">Saving Throws</div>
+    <div className="card">
+      {ABILITY_NAMES.map(ab => {
+        const bonus = modCalc(c.abilities[ab]) + (c.savingThrows[ab] ? pb : 0);
+        return (
+          <div className="save-row" key={ab}>
+            <div className="save-left">
+              <button className={`check-btn ${c.savingThrows[ab] ? "checked" : ""}`} onClick={() => set("savingThrows", { ...c.savingThrows, [ab]: !c.savingThrows[ab] })}>✓</button>
+              <span className="save-name">{ABILITY_FULL[ab]}</span>
+            </div>
+            <span className="save-mod">{bonus >= 0 ? "+" : ""}{bonus}</span>
+          </div>
+        );
+      })}
+    </div>
+  </>);
+}
+
+function SkillsTab({ c, set }) {
+  const pb = profBonus(c.level);
+  return (<>
+    <div className="section-title first">Skills</div>
+    <p className="inline-note" style={{ marginTop: -8, marginBottom: 12 }}>Tap once for proficiency, twice for expertise</p>
+    <div className="card">
+      {SKILLS.map(sk => {
+        const s = c.skills[sk.name] || { proficient: false, expertise: false };
+        const bonus = modCalc(c.abilities[sk.ability]) + (s.expertise ? pb * 2 : s.proficient ? pb : 0);
+        const toggle = () => {
+          const ns = { ...c.skills };
+          if (!s.proficient) ns[sk.name] = { proficient: true, expertise: false };
+          else if (!s.expertise) ns[sk.name] = { proficient: true, expertise: true };
+          else ns[sk.name] = { proficient: false, expertise: false };
+          set("skills", ns);
+        };
+        return (
+          <div className="skill-row" key={sk.name}>
+            <div className="skill-left">
+              <button className={`skill-pip ${s.expertise ? "expert" : s.proficient ? "prof" : ""}`} onClick={toggle}>
+                {s.expertise ? "★" : s.proficient ? "●" : ""}
+              </button>
+              <span className="skill-name">{sk.name}<span className="skill-ability">({sk.ability})</span></span>
+            </div>
+            <span className="skill-mod">{bonus >= 0 ? "+" : ""}{bonus}</span>
+          </div>
+        );
+      })}
+    </div>
+  </>);
+}
+
+function CombatTab({ c, set }) {
+  const [dmgAmt, setDmgAmt] = useState(1);
+  const hpPercent = c.hp.max > 0 ? Math.max(0, c.hp.current) / c.hp.max * 100 : 0;
+  const hpColor = hpPercent > 50 ? "var(--green)" : hpPercent > 25 ? "#c9a84c" : "var(--red)";
+  const heal = () => set("hp", { ...c.hp, current: Math.min(c.hp.max, c.hp.current + dmgAmt) });
+  const damage = () => set("hp", { ...c.hp, current: Math.max(0, c.hp.current - dmgAmt) });
+  const conditions = c.conditions || [];
+  const toggleCondition = (cond) => set("conditions", conditions.includes(cond) ? conditions.filter(x => x !== cond) : [...conditions, cond]);
+  const toggleDeathSave = (type, idx) => {
+    const current = c.deathSaves[type];
+    set("deathSaves", { ...c.deathSaves, [type]: current > idx ? idx : idx + 1 });
+  };
+  return (<>
+    <div className="section-title first">Hit Points</div>
+    <div className="card">
+      <div className="row">
+        <div className="field-group"><label className="field-label">Max HP</label><NumberInput className="field-input" value={c.hp.max} onChange={v => set("hp", { ...c.hp, max: v })} min={0} defaultValue={0} /></div>
+        <div className="field-group"><label className="field-label">Current</label><NumberInput className="field-input" value={c.hp.current} onChange={v => set("hp", { ...c.hp, current: v })} defaultValue={0} /></div>
+        <div className="field-group"><label className="field-label">Temp</label><NumberInput className="field-input" value={c.hp.temp} onChange={v => set("hp", { ...c.hp, temp: v })} min={0} defaultValue={0} /></div>
+      </div>
+      <div className="hp-bar-track"><div className="hp-bar-fill" style={{ width: `${hpPercent}%`, background: hpColor }} /></div>
+      <div className="hp-controls">
+        <button className="hp-btn heal" onClick={heal}>+</button>
+        <NumberInput className="hp-amount-input" value={dmgAmt} onChange={setDmgAmt} min={1} defaultValue={1} />
+        <button className="hp-btn dmg" onClick={damage}>−</button>
+      </div>
+    </div>
+    <div className="stat-boxes">
+      <div className="stat-box"><div className="stat-box-label">AC</div><NumberInput className="stat-box-input" value={c.ac} onChange={v => set("ac", v)} min={0} defaultValue={10} /></div>
+      <div className="stat-box"><div className="stat-box-label">Initiative</div><div className="stat-box-value">{modStr(c.abilities.DEX)}</div></div>
+      <div className="stat-box"><div className="stat-box-label">Speed</div><NumberInput className="stat-box-input" value={c.speed} onChange={v => set("speed", v)} min={0} defaultValue={30} /></div>
+    </div>
+    <div className="section-title">Death Saves</div>
+    <div className="card">
+      <div className="death-saves">
+        <div className="death-group">
+          <span className="death-label success">Successes</span>
+          <div className="death-pips">{[0,1,2].map(i => <button key={i} className={`death-pip ${i < c.deathSaves.successes ? "success-on" : ""}`} onClick={() => toggleDeathSave("successes", i)} />)}</div>
+        </div>
+        <div className="death-group">
+          <span className="death-label failure">Failures</span>
+          <div className="death-pips">{[0,1,2].map(i => <button key={i} className={`death-pip ${i < c.deathSaves.failures ? "failure-on" : ""}`} onClick={() => toggleDeathSave("failures", i)} />)}</div>
+        </div>
+      </div>
+    </div>
+    <div className="section-title">Conditions</div>
+    <div className="card">
+      <div className="conditions-wrap">{CONDITIONS.map(cond => <button key={cond} className={`condition-tag ${conditions.includes(cond) ? "active" : ""}`} onClick={() => toggleCondition(cond)}>{cond}</button>)}</div>
+    </div>
+  </>);
+}
+
+function FeaturesTab({ c, set }) {
+  const [featureModal, setFeatureModal] = useState(null); // null | 'new' | {feature}
+  const [featModal, setFeatModal] = useState(null);
+  return (<>
+    <div className="section-title first">Features &amp; Traits</div>
+    {c.features.length === 0 && <div className="empty-state">No features added yet</div>}
+    {c.features.map(f => (
+      <div className="feature-card" key={f.id} onClick={() => setFeatureModal(f)}>
+        <div className="feature-header">
+          <div style={{flex:1, minWidth:0}}>
+            <div className="feature-name">{f.name}</div>
+            {f.source && <div className="feature-source">{f.source}</div>}
+          </div>
+          <Icon.Edit size={14} />
+        </div>
+        {f.description && <div className="feature-desc">{f.description}</div>}
+      </div>
+    ))}
+    <button className="add-btn" onClick={() => setFeatureModal('new')}><Icon.Plus size={14} /> Add Feature</button>
+    <div className="section-title">Feats</div>
+    {(!c.feats || c.feats.length === 0) && <div className="empty-state">No feats added yet</div>}
+    {c.feats && c.feats.map(f => (
+      <div className="feature-card" key={f.id} onClick={() => setFeatModal(f)}>
+        <div className="feature-header">
+          <div style={{flex:1, minWidth:0}}>
+            <div className="feature-name">{f.name}</div>
+            {f.source && <div className="feature-source">{f.source}{f.prereq ? ` · Req: ${f.prereq}` : ""}</div>}
+          </div>
+          <Icon.Edit size={14} />
+        </div>
+        {f.description && <div className="feature-desc">{f.description}</div>}
+      </div>
+    ))}
+    <button className="add-btn" onClick={() => setFeatModal('new')}><Icon.Plus size={14} /> Add Feat</button>
+
+    {featureModal && <FeatureModal
+      initial={featureModal === 'new' ? null : featureModal}
+      onSave={(f) => set("features", featureModal === 'new' ? [...c.features, f] : c.features.map(x => x.id === f.id ? f : x))}
+      onDelete={(id) => set("features", c.features.filter(x => x.id !== id))}
+      onClose={() => setFeatureModal(null)} />}
+    {featModal && <FeatModal
+      initial={featModal === 'new' ? null : featModal}
+      onSave={(f) => set("feats", featModal === 'new' ? [...(c.feats||[]), f] : (c.feats||[]).map(x => x.id === f.id ? f : x))}
+      onDelete={(id) => set("feats", (c.feats||[]).filter(x => x.id !== id))}
+      onClose={() => setFeatModal(null)} />}
+  </>);
+}
+
+function GearTab({ c, set }) {
+  const [modal, setModal] = useState(null);
+  return (<>
+    <div className="section-title first">Currency</div>
+    <div className="card">
+      <div className="currency-grid">
+        {["cp","sp","ep","gp","pp"].map(coin => (
+          <div className="currency-item" key={coin}>
+            <div className="currency-label">{coin.toUpperCase()}</div>
+            <NumberInput className="currency-input" value={c.currency[coin]} onChange={v => set("currency", { ...c.currency, [coin]: v })} min={0} defaultValue={0} />
+          </div>
+        ))}
+      </div>
+    </div>
+    <div className="section-title">Equipment</div>
+    {c.equipment.length === 0 && <div className="empty-state">No equipment added yet</div>}
+    {c.equipment.length > 0 && <div className="card">
+      {c.equipment.map(item => (
+        <div className="equip-row" key={item.id} onClick={() => setModal(item)}>
+          <span className="equip-name">{item.name}{item.note && <span className="equip-note">— {item.note}</span>}</span>
+          <span className="equip-qty">×{item.quantity}</span>
+          <Icon.Edit size={14} />
+        </div>
+      ))}
+    </div>}
+    <button className="add-btn" onClick={() => setModal('new')}><Icon.Plus size={14} /> Add Equipment</button>
+    {modal && <EquipmentModal
+      initial={modal === 'new' ? null : modal}
+      onSave={(item) => set("equipment", modal === 'new' ? [...c.equipment, item] : c.equipment.map(x => x.id === item.id ? item : x))}
+      onDelete={(id) => set("equipment", c.equipment.filter(x => x.id !== id))}
+      onClose={() => setModal(null)} />}
+  </>);
+}
+
+function SpellsTab({ c, set }) {
+  const [modal, setModal] = useState(null);
+  const [expanded, setExpanded] = useState({});
+  const toggleExpand = (id) => setExpanded(prev => ({ ...prev, [id]: !prev[id] }));
+  const toggleSlot = (lvl, idx) => {
+    const slot = c.spellSlots[lvl];
+    const newUsed = slot.used > idx ? idx : idx + 1;
+    set("spellSlots", { ...c.spellSlots, [lvl]: { ...slot, used: newUsed } });
+  };
+  const cantrips = c.spells.filter(s => s.level === 0);
+  const leveled = c.spells.filter(s => s.level > 0).sort((a, b) => a.level - b.level);
+  return (<>
+    <div className="section-title first">Spellcasting</div>
+    <div className="card">
+      <div className="row">
+        <div className="field-group"><label className="field-label">Ability</label><input className="field-input" value={c.spellcastingAbility} onChange={e => set("spellcastingAbility", e.target.value)} placeholder="CHA" /></div>
+        <div className="field-group"><label className="field-label">Save DC</label><NumberInput className="field-input" value={c.spellSaveDC} onChange={v => set("spellSaveDC", v)} min={0} defaultValue={0} /></div>
+        <div className="field-group"><label className="field-label">Atk +</label><input className="field-input" value={c.spellAttackBonus} onChange={e => set("spellAttackBonus", e.target.value)} placeholder="+5" /></div>
+      </div>
+    </div>
+    <div className="section-title">Spell Slots</div>
+    <div className="card">
+      {[1,2,3,4,5,6,7,8,9].map(lvl => {
+        const slot = c.spellSlots[lvl];
+        return (
+          <div className="spell-slot-row" key={lvl}>
+            <span className="spell-slot-label">Lvl {lvl}</span>
+            <NumberInput className="ability-score-input" value={slot.max} onChange={v => set("spellSlots", { ...c.spellSlots, [lvl]: { max: v, used: Math.min(slot.used, v) } })} min={0} max={9} defaultValue={0} style={{ width: 44 }} />
+            <div className="slot-pips">{Array.from({ length: slot.max }).map((_, i) => <button key={i} className={`slot-pip ${i < slot.used ? "used" : ""}`} onClick={() => toggleSlot(lvl, i)} />)}</div>
+          </div>
+        );
+      })}
+    </div>
+    {cantrips.length > 0 && (<>
+      <div className="section-title">Cantrips</div>
+      {cantrips.map(sp => (
+        <div className="spell-card" key={sp.id}>
+          <div className="spell-header" onClick={() => toggleExpand(sp.id)}>
+            <span className="spell-name">{sp.name}</span>
+            <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <button className="icon-btn" style={{width:28,height:28}} onClick={(e) => { e.stopPropagation(); setModal(sp); }}><Icon.Edit size={12} /></button>
+            </span>
+          </div>
+          {sp.school && <div className="spell-meta" onClick={() => toggleExpand(sp.id)}>{sp.school}{sp.castingTime ? ` · ${sp.castingTime}` : ""}{sp.range ? ` · ${sp.range}` : ""}</div>}
+          {expanded[sp.id] && sp.description && <div className="spell-desc">{sp.description}</div>}
+        </div>
+      ))}
+    </>)}
+    {leveled.length > 0 && (<>
+      <div className="section-title">Spells</div>
+      {leveled.map(sp => (
+        <div className="spell-card" key={sp.id}>
+          <div className="spell-header" onClick={() => toggleExpand(sp.id)}>
+            <span className="spell-name">{sp.name}</span>
+            <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <span className="spell-level">Lvl {sp.level}</span>
+              <button className="icon-btn" style={{width:28,height:28}} onClick={(e) => { e.stopPropagation(); setModal(sp); }}><Icon.Edit size={12} /></button>
+            </span>
+          </div>
+          {sp.school && <div className="spell-meta" onClick={() => toggleExpand(sp.id)}>{sp.school}{sp.castingTime ? ` · ${sp.castingTime}` : ""}{sp.range ? ` · ${sp.range}` : ""}{sp.components ? ` · ${sp.components}` : ""}{sp.duration ? ` · ${sp.duration}` : ""}</div>}
+          {expanded[sp.id] && sp.description && <div className="spell-desc">{sp.description}</div>}
+        </div>
+      ))}
+    </>)}
+    {c.spells.length === 0 && <div className="empty-state">No spells added yet</div>}
+    <button className="add-btn" onClick={() => setModal('new')}><Icon.Plus size={14} /> Add Spell</button>
+    {modal && <SpellModal
+      initial={modal === 'new' ? null : modal}
+      onSave={(sp) => set("spells", modal === 'new' ? [...c.spells, sp] : c.spells.map(x => x.id === sp.id ? sp : x))}
+      onDelete={(id) => set("spells", c.spells.filter(x => x.id !== id))}
+      onClose={() => setModal(null)} />}
+  </>);
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   CHARACTER SHEET (header + content + tab bar)
+   ═══════════════════════════════════════════════════════════ */
+
+function CharacterSheet({ character, onUpdate, onExit }) {
+  const [tab, setTab] = useState("hero");
+  const [saved, setSaved] = useState(false);
+  const initialMount = useRef(true);
+
+  const set = useCallback((key, value) => {
+    onUpdate({ ...character, [key]: value });
+  }, [character, onUpdate]);
+
+  useEffect(() => {
+    if (initialMount.current) { initialMount.current = false; return; }
+    setSaved(false);
+    const t = setTimeout(() => setSaved(true), 500);
+    return () => clearTimeout(t);
+  }, [character]);
+
+  const subtitle = useMemo(() => {
+    const parts = [];
+    if (character.race) parts.push(character.subrace ? `${character.subrace} ${character.race}` : character.race);
+    if (character.className) parts.push(`${character.className} ${character.level}`);
+    return parts.join(" · ");
+  }, [character]);
+
+  return (
+    <div className="app-root">
+      <div className="app-header">
+        <button className="header-back" onClick={onExit}><Icon.Back /></button>
+        <div className="header-center">
+          <div className="char-header-name">{character.name || "Unnamed Hero"}</div>
+          {subtitle && <div className="char-header-sub">{subtitle}{saved && <span className="save-status">✓ saved</span>}</div>}
+        </div>
+        <div style={{ width: 38 }} />
+      </div>
+      <div className="content-area">
+        {tab === "hero" && <HeroTab c={character} set={set} />}
+        {tab === "stats" && <StatsTab c={character} set={set} />}
+        {tab === "skills" && <SkillsTab c={character} set={set} />}
+        {tab === "combat" && <CombatTab c={character} set={set} />}
+        {tab === "features" && <FeaturesTab c={character} set={set} />}
+        {tab === "gear" && <GearTab c={character} set={set} />}
+        {tab === "spells" && <SpellsTab c={character} set={set} />}
+      </div>
+      <div className="tab-bar">
+        {TABS.map(t => {
+          const TabIcon = t.icon;
+          return (
+            <button key={t.id} className={`tab-btn ${tab === t.id ? "active" : ""}`} onClick={() => setTab(t.id)}>
+              <TabIcon size={20} />{t.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ROSTER (tome cover / main menu)
+   ═══════════════════════════════════════════════════════════ */
+
+function Roster({ characters, onOpen, onCreate, onDuplicate, onDelete, onRename, onExport, onImport }) {
+  const [renameTarget, setRenameTarget] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const fileInputRef = useRef(null);
+
+  const handleFile = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => { try { onImport(JSON.parse(ev.target.result)); } catch (err) { alert("Could not read file."); } };
+    reader.readAsText(file);
+    e.target.value = "";
+  };
+
+  const sigil = (name) => (name || "?").trim().charAt(0).toUpperCase() || "?";
+
+  return (
+    <div className="app-root">
+      <div className="roster-bg" />
+      <div className="roster-wrap">
+        <div className="tome-cover">
+          <div className="tome-cover-frame">
+            <div className="roster-flourish"><div className="roster-flourish-line"/><Icon.Flourish size={12}/><div className="roster-flourish-line"/></div>
+            <h1 className="roster-title">Grimoire</h1>
+            <p className="roster-subtitle">A keeper of heroes &amp; their tales</p>
+          </div>
+        </div>
+
+        <div className="roster-section-label">Thy Heroes</div>
+
+        {characters.length === 0 ? (
+          <div className="roster-empty">No heroes inscribed within these pages.<br/>Begin a new tale below.</div>
+        ) : (
+          <div className="char-card-list">
+            {characters.map(c => {
+              const sub = [c.race && (c.subrace ? `${c.subrace} ${c.race}` : c.race), c.className && `${c.className} ${c.level}`].filter(Boolean).join(" · ");
+              return (
+                <div className="char-card" key={c.id} onClick={() => onOpen(c.id)}>
+                  <div className="char-card-sigil">{sigil(c.name)}</div>
+                  <div className="char-card-info">
+                    <div className="char-card-name">{c.name || "Unnamed Hero"}</div>
+                    <div className="char-card-sub">{sub || "Awaiting destiny"}</div>
+                  </div>
+                  <div className="char-card-actions" onClick={e => e.stopPropagation()}>
+                    <button className="icon-btn" onClick={() => setRenameTarget(c)} title="Rename"><Icon.Edit /></button>
+                    <button className="icon-btn" onClick={() => onDuplicate(c.id)} title="Duplicate"><Icon.Copy /></button>
+                    <button className="icon-btn danger" onClick={() => setDeleteTarget(c)} title="Delete"><Icon.Trash /></button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        <div className="roster-actions">
+          <button className="action-btn" onClick={onCreate}><Icon.Plus size={14} />Forge New Hero</button>
+          <button className="action-btn secondary" onClick={() => fileInputRef.current?.click()}>Import from File</button>
+          {characters.length > 0 && <button className="action-btn secondary" onClick={onExport}>Export All</button>}
+          <input ref={fileInputRef} type="file" accept="application/json,.json" style={{ display: "none" }} onChange={handleFile} />
+        </div>
+      </div>
+
+      {renameTarget && <RenameModal initial={renameTarget.name || ""} onSave={(name) => onRename(renameTarget.id, name)} onClose={() => setRenameTarget(null)} />}
+      {deleteTarget && <ConfirmModal title="Delete Hero?" body={`Permanently delete "${deleteTarget.name || "Unnamed Hero"}"? This cannot be undone.`} confirmLabel="Delete" danger onConfirm={() => onDelete(deleteTarget.id)} onClose={() => setDeleteTarget(null)} />}
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   APP ROOT
+   ═══════════════════════════════════════════════════════════ */
+
+function App() {
+  const [roster, setRoster] = useState(() => loadRoster());
+  const [activeId, setActiveId] = useState(null);
+
+  useEffect(() => { saveRoster(roster); }, [roster]);
+
+  const activeChar = activeId ? roster.characters.find(c => c.id === activeId) : null;
+
+  const updateCharacter = useCallback((updated) => {
+    setRoster(r => ({ ...r, characters: r.characters.map(c => c.id === updated.id ? updated : c) }));
+  }, []);
+
+  const createCharacter = () => {
+    const c = defaultChar();
+    setRoster(r => ({ ...r, characters: [...r.characters, c] }));
+    setActiveId(c.id);
+  };
+
+  const deleteCharacter = (id) => {
+    setRoster(r => ({ ...r, characters: r.characters.filter(c => c.id !== id) }));
+  };
+
+  const renameCharacter = (id, name) => {
+    setRoster(r => ({ ...r, characters: r.characters.map(c => c.id === id ? { ...c, name } : c) }));
+  };
+
+  const duplicateCharacter = (id) => {
+    const orig = roster.characters.find(c => c.id === id);
+    if (!orig) return;
+    const copy = { ...JSON.parse(JSON.stringify(orig)), id: newId(), createdAt: Date.now(), name: (orig.name || "Hero") + " (copy)" };
+    setRoster(r => ({ ...r, characters: [...r.characters, copy] }));
+  };
+
+  const exportAll = () => {
+    const data = JSON.stringify(roster, null, 2);
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `grimoire-${new Date().toISOString().slice(0,10)}.json`;
+    a.click(); URL.revokeObjectURL(url);
+  };
+
+  const importData = (data) => {
+    if (data?.characters && Array.isArray(data.characters)) {
+      // Roster import — merge, regenerating IDs to avoid collisions
+      const incoming = data.characters.map(c => ({ ...defaultChar(), ...c, id: newId(), feats: c.feats || [] }));
+      setRoster(r => ({ ...r, characters: [...r.characters, ...incoming] }));
+    } else if (data?.abilities) {
+      // Single character (legacy)
+      const c = { ...defaultChar(), ...data, id: newId(), feats: data.feats || [] };
+      setRoster(r => ({ ...r, characters: [...r.characters, c] }));
+    } else {
+      alert("File doesn't look like a Grimoire export.");
+    }
+  };
+
+  if (activeChar) return <CharacterSheet character={activeChar} onUpdate={updateCharacter} onExit={() => setActiveId(null)} />;
+  return <Roster characters={roster.characters} onOpen={setActiveId} onCreate={createCharacter} onDuplicate={duplicateCharacter} onDelete={deleteCharacter} onRename={renameCharacter} onExport={exportAll} onImport={importData} />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+</script>
+<script>
+const manifest = { name: "Grimoire — D&D Character Sheet", short_name: "Grimoire", start_url: ".", display: "standalone", background_color: "#0e0b09", theme_color: "#0e0b09", icons: [{ src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230e0b09'/%3E%3Ctext x='256' y='320' text-anchor='middle' font-family='serif' font-size='260' fill='%23c9a84c'%3EG%3C/text%3E%3Crect x='80' y='400' width='352' height='4' fill='%233a332c'/%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml", purpose: "any" }] };
+const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+const link = document.createElement("link"); link.rel = "manifest"; link.href = URL.createObjectURL(blob); document.head.appendChild(link);
+</script>
+</body>
+</html>
